@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { IconCheck, IconCopy, IconShare, IconWhatsApp } from "@/components/icons";
 import { Button, buttonClass } from "@/components/ui/button";
 
 export function ShareCard({ url, message }: { url: string; message: string }) {
@@ -22,17 +23,20 @@ export function ShareCard({ url, message }: { url: string; message: string }) {
   }
 
   return (
-    <section className="rounded-3xl bg-maroon p-5 text-ivory shadow-lg">
-      <p className="text-sm font-semibold tracking-wide text-gold uppercase">Your invite link</p>
-      <p className="mt-2 truncate font-mono text-base">{url.replace(/^https?:\/\//, "")}</p>
+    <section className="velvet rounded-3xl p-5 text-ivory shadow-lg">
+      <p className="text-sm text-gold-soft">Your invite link</p>
+      <p className="mt-1 truncate font-display text-2xl font-semibold">{url.replace(/^https?:\/\//, "")}</p>
       <div className="mt-4 grid grid-cols-2 gap-2">
         <a href={whatsapp} target="_blank" rel="noreferrer" className={buttonClass("gold", "col-span-2 text-lg")}>
+          <IconWhatsApp size={20} />
           Share on WhatsApp
         </a>
         <Button variant="inverse" onClick={copy}>
-          {copied ? "Copied ✓" : "Copy link"}
+          {copied ? <IconCheck size={18} /> : <IconCopy size={18} />}
+          {copied ? "Copied" : "Copy link"}
         </Button>
         <Button variant="inverse" onClick={share}>
+          <IconShare size={18} />
           More apps
         </Button>
       </div>

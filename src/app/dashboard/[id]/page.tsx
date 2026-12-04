@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { IconArrowLeft } from "@/components/icons";
 import { requireUser } from "@/lib/auth/current-user";
 import { formatEventDate, formatEventTime } from "@/lib/dates";
 import { getEventDashboard, getHostEvent } from "@/lib/events/queries";
@@ -59,18 +60,19 @@ export default async function EventDashboardPage({ params, searchParams }: Props
   return (
     <main className="paper min-h-dvh">
       <div className="mx-auto max-w-xl px-5 pt-6 pb-16">
-        <Link href="/dashboard" className="text-sm font-semibold text-maroon">
-          ← My invites
+        <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-maroon">
+          <IconArrowLeft size={18} />
+          My invites
         </Link>
         {created && (
-          <p className="mt-4 rounded-2xl bg-gold-soft/70 p-4 font-semibold">
-            🎉 Your invite is ready. Share it with family on WhatsApp.
+          <p className="anim-unfold mt-4 rounded-2xl border border-gold/60 bg-gold-soft/60 p-4 font-semibold">
+            Your invite is ready. Share it with family on WhatsApp.
           </p>
         )}
         <div className="mt-4 flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="text-sm text-ash">
-              {config.emoji} {config.label.en} · {formatEventDate(event.startsAt)}
+              {config.label.en}, {formatEventDate(event.startsAt)}
             </p>
             <h1 className="truncate font-display text-4xl font-semibold text-maroon">{event.title}</h1>
           </div>

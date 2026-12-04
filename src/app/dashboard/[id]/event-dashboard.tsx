@@ -147,7 +147,7 @@ function ShagunTab({
               {r.itemTitle && <p className="text-sm text-ash">For {r.itemTitle}</p>}
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <Button className="min-h-11 text-sm" disabled={pending} onClick={() => act(r.id, "confirmed")}>
-                  Received ✓
+                  Received
                 </Button>
                 <Button variant="outline" className="min-h-11 text-sm" disabled={pending} onClick={() => act(r.id, "rejected")}>
                   Not received
@@ -203,7 +203,7 @@ function ShagunTab({
                 rel="noreferrer"
                 className="rounded-full bg-gold-soft px-3 py-2 text-xs font-semibold text-kohl"
               >
-                Thank 🙏
+                Thank
               </a>
             </li>
           ))}

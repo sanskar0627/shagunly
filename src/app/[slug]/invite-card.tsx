@@ -1,3 +1,4 @@
+import { IconMapPin } from "@/components/icons";
 import type { Event, EventFunction } from "@/lib/db/schema";
 import { formatEventDate, formatEventTime } from "@/lib/dates";
 import { OCCASION_CONFIG } from "@/lib/occasions";
@@ -29,10 +30,10 @@ export function InviteCard({ event, functions }: { event: Event; functions: Even
     <article className="relative overflow-hidden rounded-[28px] bg-maroon p-2.5 shadow-xl">
       <div className="rounded-[22px] border border-gold/70 bg-ivory px-6 pt-8 pb-9 text-center">
         <Ornament muted={muted} />
-        <p className="mt-4 text-xs font-semibold tracking-[0.25em] text-maroon/70 uppercase">
-          {showEn ? config.label.en : ""}
-          {showEn && showHi ? " · " : ""}
-          {showHi ? <span className="font-hindi tracking-normal normal-case">{config.label.hi}</span> : null}
+        <p className="mt-3 flex items-center justify-center gap-3 font-display text-lg text-maroon/80 italic">
+          {showEn ? <span>{config.label.en}</span> : null}
+          {showEn && showHi ? <span className="h-3 w-px bg-gold" aria-hidden /> : null}
+          {showHi ? <span className="font-hindi not-italic">{config.label.hi}</span> : null}
         </p>
         <p className="mt-5 font-display text-2xl font-semibold text-kohl">{event.hostNames}</p>
         {showHi && <p className="mt-2 font-hindi text-lg leading-relaxed text-kohl/80">{config.invite.hi}</p>}
@@ -47,9 +48,10 @@ export function InviteCard({ event, functions }: { event: Event; functions: Even
             href={event.mapUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-maroon/30 px-5 text-sm font-semibold text-maroon"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-maroon/30 px-5 text-sm font-semibold text-maroon transition hover:bg-maroon hover:text-ivory"
           >
-            📍 {lang === "hi" ? "नक्शे में देखें" : "Open in Maps"}
+            <IconMapPin size={16} />
+            {lang === "hi" ? "नक्शे में देखें" : "Open in Maps"}
           </a>
         )}
         {functions.length > 0 && (

@@ -112,11 +112,11 @@ export function CreateEventForm() {
               type="button"
               onClick={() => pickOccasion(o.key)}
               className={cn(
-                "flex min-h-28 flex-col items-start justify-between rounded-2xl border bg-white p-4 text-left transition active:scale-[0.98]",
+                "flex min-h-24 flex-col items-start justify-end rounded-2xl border bg-white p-4 text-left transition hover:border-maroon/60 active:scale-[0.98]",
                 occasion === o.key ? "border-maroon ring-2 ring-gold/50" : "border-gold/40",
+                o.key === "condolence" && "bg-mist/40",
               )}
             >
-              <span className="text-3xl">{o.emoji}</span>
               <span>
                 <span className="block font-display text-xl font-semibold text-maroon">{o.label.en}</span>
                 <span className="font-hindi text-kohl/70">{o.label.hi}</span>

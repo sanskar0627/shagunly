@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState, useSyncExternalStore, useTransition } from "react";
 import QRCode from "qrcode";
+import { IconCheck, IconCopy, IconLock } from "@/components/icons";
 import { Button, buttonClass } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
 import { Sheet } from "@/components/ui/sheet";
@@ -86,7 +87,9 @@ export function ShagunSheet({
     <Sheet open={open} onClose={onClose} title={t.shagunTitle} closeLabel={t.close}>
       {done ? (
         <div className="py-6 text-center">
-          <p className="text-5xl">🙏</p>
+          <span className="anim-pop mx-auto flex size-14 items-center justify-center rounded-full bg-maroon text-gold">
+            <IconCheck size={26} />
+          </span>
           <p className="mt-4 font-display text-2xl font-semibold text-maroon">{t.shagunThanks}</p>
           <Button variant="outline" className="mt-6 w-full" onClick={onClose}>
             {t.close}
@@ -146,8 +149,9 @@ export function ShagunSheet({
           )}
 
           <div className="flex items-center justify-between rounded-xl border border-maroon/15 bg-white px-4 py-3">
-            <span className="truncate font-mono text-sm">{upiId}</span>
-            <button onClick={copy} className="shrink-0 pl-3 text-sm font-semibold text-maroon">
+            <span className="truncate text-sm font-medium tracking-wide">{upiId}</span>
+            <button onClick={copy} className="flex min-h-11 shrink-0 items-center gap-1.5 pl-3 text-sm font-semibold text-maroon">
+              {copied ? <IconCheck size={16} /> : <IconCopy size={16} />}
               {copied ? t.copied : t.copyUpi}
             </button>
           </div>
@@ -155,11 +159,11 @@ export function ShagunSheet({
           <div className={cn("space-y-2 rounded-2xl p-4", opened || !isMobile ? "bg-gold-soft/50" : "bg-transparent")}>
             <p className="text-sm font-semibold text-kohl/80">{t.didYouSend}</p>
             <Button variant={opened || !isMobile ? "primary" : "outline"} className="w-full" onClick={confirmSent} disabled={pending}>
-              {pending ? t.sending : `${t.iSent} ✓`}
+              {pending ? t.sending : t.iSent}
             </Button>
             {error && <p className="text-sm text-maroon">{error}</p>}
           </div>
-          <p className="text-center text-xs text-ash">🔒 {t.amountPrivate}</p>
+          <p className="flex items-center justify-center gap-1.5 text-center text-xs text-ash"><IconLock size={13} /> {t.amountPrivate}</p>
         </div>
       )}
     </Sheet>

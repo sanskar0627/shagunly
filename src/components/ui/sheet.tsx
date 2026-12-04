@@ -30,8 +30,8 @@ export function Sheet({
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={title}>
-      <button className="absolute inset-0 bg-kohl/50" onClick={onClose} aria-label={closeLabel} />
-      <div className="relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-ivory px-5 pt-3 pb-8 shadow-2xl sm:rounded-3xl">
+      <button className="anim-backdrop absolute inset-0 bg-kohl/55 backdrop-blur-[2px]" onClick={onClose} aria-label={closeLabel} />
+      <div className="anim-sheet relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-ivory px-5 pt-3 pb-[max(2rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-[28px]">
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-maroon/20" />
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-display text-3xl font-semibold text-maroon">{title}</h2>

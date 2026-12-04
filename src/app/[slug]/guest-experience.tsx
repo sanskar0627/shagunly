@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
+import { IconBlessing, IconCheck, IconCoin, IconGift, IconMinus, IconPlus } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { Sheet } from "@/components/ui/sheet";
@@ -86,6 +87,9 @@ export function GuestExperience({
         />
       ) : guest ? (
         <section className="rounded-3xl border border-gold/50 bg-white/85 p-6 text-center shadow-sm">
+          <span className="anim-pop mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-maroon text-gold">
+            <IconCheck size={22} />
+          </span>
           <p className="font-display text-2xl font-semibold text-maroon">
             {guest.rsvpStatus === "no" ? t.rsvpThanksNo : t.rsvpThanks}
           </p>
@@ -101,16 +105,19 @@ export function GuestExperience({
           {!condolence && lang === "en" && <p className="mt-1 text-sm text-ash italic">{t.blessingFirst}</p>}
           <div className="mt-5 grid gap-3">
             <Button variant={canGift ? "outline" : "primary"} onClick={() => setPanel("bless")}>
-              {condolence ? t.condolenceTitle : `🙏 ${t.bless}`}
+              <IconBlessing size={18} />
+              {condolence ? t.condolenceTitle : t.bless}
             </Button>
             {canGift && (
               <Button variant="primary" onClick={() => setShagunTarget({ itemId: null })}>
-                🪙 {t.giveShagun}
+                <IconCoin size={18} />
+                {t.giveShagun}
               </Button>
             )}
             {canWishlist && (
               <Button variant="ghost" onClick={() => setPanel("wishlist")}>
-                🎁 {t.seeWishlist}
+                <IconGift size={18} />
+                {t.seeWishlist}
               </Button>
             )}
           </div>
@@ -167,9 +174,9 @@ export function GuestExperience({
       <div className="pt-6 pb-4 text-center">
         <Link
           href={`${appUrl}/?ref=invite`}
-          className="inline-flex min-h-12 items-center rounded-full bg-maroon px-6 font-semibold text-gold"
+          className="inline-flex min-h-12 items-center rounded-full border border-maroon/25 px-6 font-semibold text-maroon transition hover:bg-maroon hover:text-ivory"
         >
-          ✨ {t.createYourOwn}
+          {t.createYourOwn}
         </Link>
         <p className="mt-3 text-xs text-ash">{t.poweredBy}</p>
       </div>
@@ -265,11 +272,11 @@ function RsvpForm({
           <Field label={t.howMany}>
             <div className="flex items-center gap-3">
               <Button variant="outline" className="w-14 text-2xl" onClick={() => setHeadcount(Math.max(1, headcount - 1))} aria-label="−">
-                −
+                <IconMinus size={20} />
               </Button>
               <span className="min-w-12 text-center text-3xl font-bold text-maroon tabular-nums">{headcount}</span>
               <Button variant="outline" className="w-14 text-2xl" onClick={() => setHeadcount(Math.min(50, headcount + 1))} aria-label="+">
-                +
+                <IconPlus size={20} />
               </Button>
             </div>
           </Field>
@@ -289,7 +296,7 @@ function RsvpForm({
                       on ? "border-maroon bg-maroon/10 text-maroon" : "border-maroon/20 bg-white text-ash",
                     )}
                   >
-                    {on ? "✓ " : ""}
+                    {on ? <IconCheck size={14} className="-ml-1 mr-1 inline" /> : null}
                     {f.name}
                   </button>
                 );
@@ -342,7 +349,9 @@ function BlessingSheet({
     <Sheet open={open} onClose={onClose} title={condolence ? t.condolenceTitle : t.blessingTitle} closeLabel={t.close}>
       {sent ? (
         <div className="py-6 text-center">
-          <p className="text-5xl">🙏</p>
+          <span className="anim-pop mx-auto flex size-14 items-center justify-center rounded-full bg-maroon text-gold">
+            <IconBlessing size={26} />
+          </span>
           <p className="mt-4 font-display text-2xl font-semibold text-maroon">{condolence ? t.condolenceThanks : t.blessingThanks}</p>
           <Button variant="outline" className="mt-6 w-full" onClick={onClose}>
             {t.close}
@@ -412,9 +421,9 @@ function WishlistRow({
         </div>
       )}
       {item.reserved ? (
-        <p className="mt-3 text-sm font-semibold text-ash">✓ {t.reserved}</p>
+        <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-ash"><IconCheck size={16} /> {t.reserved}</p>
       ) : fullyFunded ? (
-        <p className="mt-3 text-sm font-semibold text-ash">✓ {t.funded}</p>
+        <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-ash"><IconCheck size={16} /> {t.funded}</p>
       ) : (
         <div className="mt-3 flex flex-wrap gap-2">
           {canGift && item.mode === "fund" && (

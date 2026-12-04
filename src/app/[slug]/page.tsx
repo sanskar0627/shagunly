@@ -41,7 +41,9 @@ export default async function InvitePage({ params }: Props) {
   return (
     <main className={cn("paper min-h-dvh", config.theme === "condolence" && "theme-condolence")}>
       <div className="mx-auto max-w-md px-4 pt-6 pb-8">
-        <InviteCard event={event} functions={functions} />
+        <div className="anim-unfold">
+          <InviteCard event={event} functions={functions} />
+        </div>
         <div className="mt-6">
           <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-white/60" />}>
             <GuestSection slug={slug} />
