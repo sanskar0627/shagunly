@@ -119,6 +119,7 @@ export function GuestExperience({
 
 
       <BlessingSheet
+        key={guest?.id ?? "anon"}
         open={panel === "bless"}
         onClose={() => setPanel(null)}
         t={t}
@@ -266,7 +267,7 @@ function RsvpForm({
               <Button variant="outline" className="w-14 text-2xl" onClick={() => setHeadcount(Math.max(1, headcount - 1))} aria-label="−">
                 −
               </Button>
-              <span className="min-w-12 text-center font-display text-3xl font-semibold text-maroon">{headcount}</span>
+              <span className="min-w-12 text-center text-3xl font-bold text-maroon tabular-nums">{headcount}</span>
               <Button variant="outline" className="w-14 text-2xl" onClick={() => setHeadcount(Math.min(50, headcount + 1))} aria-label="+">
                 +
               </Button>
@@ -400,7 +401,7 @@ function WishlistRow({
     <li className="rounded-2xl border border-gold/40 bg-white p-4">
       <div className="flex items-baseline justify-between gap-3">
         <span className="font-semibold">{item.title}</span>
-        <span className="font-display text-xl font-semibold text-maroon">{formatINR(item.pricePaise)}</span>
+        <span className="font-bold text-maroon tabular-nums">{formatINR(item.pricePaise)}</span>
       </div>
       {item.mode === "fund" && item.fundedPaise > 0 && (
         <div className="mt-2">

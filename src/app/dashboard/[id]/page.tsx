@@ -90,7 +90,7 @@ export default async function EventDashboardPage({ params, searchParams }: Props
         <div className="mt-5 grid grid-cols-2 gap-3">
           {stats.map((s) => (
             <div key={s.label} className="rounded-2xl border border-gold/40 bg-white/80 p-4">
-              <p className="font-display text-3xl font-semibold text-maroon">{s.value}</p>
+              <p className="text-3xl font-bold text-maroon tabular-nums">{s.value}</p>
               <p className="text-sm text-ash">{s.label}</p>
             </div>
           ))}

@@ -29,10 +29,10 @@ export function ShareCard({ url, message }: { url: string; message: string }) {
         <a href={whatsapp} target="_blank" rel="noreferrer" className={buttonClass("gold", "col-span-2 text-lg")}>
           Share on WhatsApp
         </a>
-        <Button variant="outline" className="border-ivory/40 bg-transparent text-ivory hover:bg-white/10" onClick={copy}>
+        <Button variant="inverse" onClick={copy}>
           {copied ? "Copied ✓" : "Copy link"}
         </Button>
-        <Button variant="outline" className="border-ivory/40 bg-transparent text-ivory hover:bg-white/10" onClick={share}>
+        <Button variant="inverse" onClick={share}>
           More apps
         </Button>
       </div>

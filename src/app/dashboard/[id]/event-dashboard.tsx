@@ -142,7 +142,7 @@ function ShagunTab({
             <li key={r.id} className="rounded-2xl border border-gold/50 bg-white p-4">
               <div className="flex items-baseline justify-between">
                 <span className="font-semibold">{r.guestName}</span>
-                <span className="font-display text-2xl font-semibold text-maroon">{formatINR(r.amountPaise)}</span>
+                <span className="text-2xl font-bold text-maroon tabular-nums">{formatINR(r.amountPaise)}</span>
               </div>
               {r.itemTitle && <p className="text-sm text-ash">For {r.itemTitle}</p>}
               <div className="mt-3 grid grid-cols-2 gap-2">

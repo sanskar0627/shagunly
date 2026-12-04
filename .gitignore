@@ -31,3 +31,4 @@ next-env.d.ts
 
 /drizzle/meta/*.snap
 !.env.example
+/.shots

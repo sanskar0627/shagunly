@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { sealData, unsealData } from "iron-session";
 
@@ -27,6 +28,7 @@ export type GuestSession = Record<string, string>;
 export async function readHostSession(): Promise<HostSession> {
   const raw = (await cookies()).get(HOST_COOKIE)?.value;
   if (!raw) return {};
+  await io();
   return unsealData<HostSession>(raw, { password: password(), ttl: HOST_TTL }).catch(() => ({}));
 }
 
@@ -42,6 +44,7 @@ export async function clearHostSession() {
 export async function readGuestSession(): Promise<GuestSession> {
   const raw = (await cookies()).get(GUEST_COOKIE)?.value;
   if (!raw) return {};
+  await io();
   return unsealData<GuestSession>(raw, { password: password(), ttl: GUEST_TTL }).catch(() => ({}));
 }
 
