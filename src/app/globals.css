@@ -2,18 +2,23 @@
 
 @theme {
   --color-maroon: #5e0f22;
-  --color-maroon-deep: #3a0714;
-  --color-maroon-ink: #24040c;
+  --color-maroon-deep: #430a18;
+  --color-maroon-ink: #1e070d;
   --color-gold: #e0b15a;
-  --color-gold-soft: #f2dcae;
+  --color-gold-soft: #f6e7c6;
   --color-ivory: #fcf4e4;
-  --color-ivory-deep: #f5e8cf;
+  --color-ivory-deep: #f4ead6;
   --color-kohl: #2a0b12;
-  --color-ash: #6b6560;
-  --color-mist: #ecebe8;
-  --font-display: var(--font-cormorant), var(--font-tiro), serif;
-  --font-sans: var(--font-inter), var(--font-noto-devanagari), system-ui, sans-serif;
-  --font-hindi: var(--font-tiro), var(--font-noto-devanagari), serif;
+  --color-ash: #6e6668;
+  --color-mist: #efecea;
+  --color-paper: #ffffff;
+  --color-stone: #f7f5f2;
+  --color-line: #e9e4df;
+  --font-display: var(--font-anek), var(--font-anek-deva), system-ui, sans-serif;
+  --font-sans: var(--font-anek), var(--font-anek-deva), system-ui, sans-serif;
+  --font-hindi: var(--font-anek-deva), sans-serif;
+  --font-card: var(--font-cormorant), var(--font-tiro), serif;
+  --font-card-hindi: var(--font-tiro), serif;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -23,15 +28,20 @@ html {
 }
 
 body {
-  background: var(--color-ivory);
+  background: var(--color-paper);
   color: var(--color-kohl);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 17px;
+  line-height: 1.55;
   text-rendering: optimizeLegibility;
 }
 
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-maroon);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -47,24 +57,11 @@ body {
 }
 
 .paper {
-  background-color: var(--color-ivory);
-  background-image: radial-gradient(rgba(94, 15, 34, 0.035) 1px, transparent 1px);
-  background-size: 14px 14px;
+  background-color: var(--color-stone);
 }
 
 .velvet {
   background-color: var(--color-maroon);
-  background-image:
-    radial-gradient(120% 80% at 50% 0%, rgba(224, 177, 90, 0.14), transparent 60%),
-    radial-gradient(rgba(252, 244, 228, 0.05) 1px, transparent 1px);
-  background-size: auto, 16px 16px;
-}
-
-.foil-text {
-  background: linear-gradient(180deg, #f6dda0 0%, #e0b15a 55%, #b8873a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .theme-condolence {
@@ -76,25 +73,14 @@ body {
   --color-ivory-deep: #ebe8e2;
 }
 
-@keyframes envelope-in {
-  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
 }
-@keyframes flap-open {
-  from { transform: rotateX(0deg); }
-  to { transform: rotateX(180deg); }
-}
-@keyframes card-rise {
-  from { transform: translateY(58%); }
-}
-@keyframes toast-in {
-  from { opacity: 0; transform: translateY(10px) scale(0.97); }
-}
-@keyframes coin-drop {
-  0% { opacity: 0; transform: translateY(-40px) rotate(-30deg); }
-  70% { opacity: 1; transform: translateY(4px) rotate(8deg); }
+@keyframes notify {
+  from { opacity: 0; transform: translateY(-14px) scale(0.98); }
 }
 @keyframes unfold {
-  from { opacity: 0; transform: perspective(900px) rotateX(-14deg) translateY(18px); }
+  from { opacity: 0; transform: translateY(14px); }
 }
 @keyframes sheet-up {
   from { transform: translateY(100%); }
@@ -104,18 +90,13 @@ body {
 }
 @keyframes pop {
   0% { transform: scale(0.6); opacity: 0; }
-  60% { transform: scale(1.08); opacity: 1; }
+  60% { transform: scale(1.06); opacity: 1; }
 }
 
-.anim-envelope { animation: envelope-in 0.9s var(--ease-out-soft) 0.1s both; }
-.anim-flap { transform-origin: top; transform: rotateX(180deg); animation: flap-open 0.8s var(--ease-out-soft) 0.8s both; }
-.anim-card { animation: card-rise 1s var(--ease-out-soft) 1.35s both; }
-.anim-toast-1 { animation: toast-in 0.6s var(--ease-out-soft) 2.2s both; }
-.anim-toast-2 { animation: toast-in 0.6s var(--ease-out-soft) 2.9s both; }
-.anim-toast-3 { animation: toast-in 0.6s var(--ease-out-soft) 3.6s both; }
-.anim-coin { animation: coin-drop 0.9s var(--ease-out-soft) 3.5s both; }
-.anim-hero-copy { animation: fade-in 0.8s ease-out both; }
-.anim-unfold { animation: unfold 0.9s var(--ease-out-soft) both; }
+.anim-rise-1 { animation: rise 0.9s var(--ease-out-soft) 0.15s both; }
+.anim-rise-2 { animation: rise 0.9s var(--ease-out-soft) 0.3s both; }
+.anim-notify { animation: notify 0.6s var(--ease-out-soft) 1.4s both; }
+.anim-unfold { animation: unfold 0.7s var(--ease-out-soft) both; }
 .anim-sheet { animation: sheet-up 0.38s var(--ease-out-soft) both; }
 .anim-backdrop { animation: fade-in 0.25s ease-out both; }
 .anim-pop { animation: pop 0.45s var(--ease-out-soft) both; }

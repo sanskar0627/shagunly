@@ -31,7 +31,7 @@ const FAQS = [
 
 export function Faq() {
   return (
-    <div className="divide-y divide-maroon/10 border-y border-maroon/10">
+    <div className="divide-y divide-line border-y border-line">
       {FAQS.map((item) => (
         <details key={item.q} className="group py-1">
           <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-3 text-lg font-semibold text-kohl [&::-webkit-details-marker]:hidden">

@@ -25,7 +25,7 @@ export function ShareCard({ url, message }: { url: string; message: string }) {
   return (
     <section className="velvet rounded-3xl p-5 text-ivory shadow-lg">
       <p className="text-sm text-gold-soft">Your invite link</p>
-      <p className="mt-1 truncate font-display text-2xl font-semibold">{url.replace(/^https?:\/\//, "")}</p>
+      <p className="mt-1 truncate text-2xl font-semibold">{url.replace(/^https?:\/\//, "")}</p>
       <div className="mt-4 grid grid-cols-2 gap-2">
         <a href={whatsapp} target="_blank" rel="noreferrer" className={buttonClass("gold", "col-span-2 text-lg")}>
           <IconWhatsApp size={20} />

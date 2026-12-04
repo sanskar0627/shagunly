@@ -134,7 +134,7 @@ function ShagunTab({
   return (
     <div className="space-y-8">
       <section>
-        <h3 className="font-display text-2xl font-semibold text-maroon">To confirm</h3>
+        <h3 className="text-2xl font-bold text-kohl">To confirm</h3>
         <p className="text-sm text-ash">Guests tapped &ldquo;I have sent&rdquo;. Check your bank or UPI app, then confirm.</p>
         <ul className="mt-3 space-y-2">
           {claimed.length === 0 && <li className="text-sm text-ash">Nothing waiting.</li>}
@@ -159,7 +159,7 @@ function ShagunTab({
       </section>
 
       <section className="rounded-2xl border border-gold/40 bg-white/70 p-4">
-        <h3 className="font-display text-2xl font-semibold text-maroon">Add cash or envelope</h3>
+        <h3 className="text-2xl font-bold text-kohl">Add cash or envelope</h3>
         <div className="mt-3 space-y-3">
           <Field label="Name">
             <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Mausi ji, Indore" />
@@ -181,7 +181,7 @@ function ShagunTab({
 
       <section>
         <div className="flex items-baseline justify-between">
-          <h3 className="font-display text-2xl font-semibold text-maroon">Received</h3>
+          <h3 className="text-2xl font-bold text-kohl">Received</h3>
           <span className="font-semibold">{formatINR(confirmed.reduce((s, r) => s + r.amountPaise, 0))}</span>
         </div>
         <ul className="mt-3 divide-y divide-gold/30 rounded-2xl border border-gold/40 bg-white">
@@ -212,7 +212,7 @@ function ShagunTab({
 
       {rejected.length > 0 && (
         <section>
-          <h3 className="font-display text-xl font-semibold text-ash">Marked not received</h3>
+          <h3 className="text-xl font-semibold text-ash">Marked not received</h3>
           <ul className="mt-2 space-y-1 text-sm text-ash">
             {rejected.map((r) => (
               <li key={r.id} className="flex justify-between">
@@ -300,7 +300,7 @@ function BlessingsTab({ rows }: { rows: BlessingRow[] }) {
       {rows.length === 0 && <li className="text-sm text-ash">Blessings from guests show here.</li>}
       {rows.map((r) => (
         <li key={r.id} className="rounded-2xl border border-gold/40 bg-white p-5">
-          <p className="font-display text-xl leading-snug text-kohl italic">&ldquo;{r.text}&rdquo;</p>
+          <p className="text-xl leading-snug text-kohl">&ldquo;{r.text}&rdquo;</p>
           <p className="mt-2 text-sm font-semibold text-maroon">{r.name}</p>
         </li>
       ))}
@@ -354,7 +354,7 @@ function WishlistTab({ eventId, rows }: { eventId: string; rows: WishlistRow[] }
         })}
       </ul>
       <section className="rounded-2xl border border-gold/40 bg-white/70 p-4">
-        <h3 className="font-display text-2xl font-semibold text-maroon">Add an item</h3>
+        <h3 className="text-2xl font-bold text-kohl">Add an item</h3>
         <div className="mt-3 space-y-3">
           <Field label="Item">
             <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Mixer grinder" />

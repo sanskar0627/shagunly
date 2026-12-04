@@ -34,7 +34,7 @@ export function Sheet({
       <div className="anim-sheet relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-ivory px-5 pt-3 pb-[max(2rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-[28px]">
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-maroon/20" />
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-display text-3xl font-semibold text-maroon">{title}</h2>
+          <h2 className="text-3xl font-bold text-kohl">{title}</h2>
           <button onClick={onClose} className="min-h-12 px-2 text-sm font-semibold text-ash">
             {closeLabel}
           </button>

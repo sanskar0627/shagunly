@@ -30,17 +30,17 @@ export function InviteCard({ event, functions }: { event: Event; functions: Even
     <article className="relative overflow-hidden rounded-[28px] bg-maroon p-2.5 shadow-xl">
       <div className="rounded-[22px] border border-gold/70 bg-ivory px-6 pt-8 pb-9 text-center">
         <Ornament muted={muted} />
-        <p className="mt-3 flex items-center justify-center gap-3 font-display text-lg text-maroon/80 italic">
+        <p className="mt-3 flex items-center justify-center gap-3 font-card text-lg text-maroon/80 italic">
           {showEn ? <span>{config.label.en}</span> : null}
           {showEn && showHi ? <span className="h-3 w-px bg-gold" aria-hidden /> : null}
-          {showHi ? <span className="font-hindi not-italic">{config.label.hi}</span> : null}
+          {showHi ? <span className="font-card-hindi not-italic">{config.label.hi}</span> : null}
         </p>
-        <p className="mt-5 font-display text-2xl font-semibold text-kohl">{event.hostNames}</p>
-        {showHi && <p className="mt-2 font-hindi text-lg leading-relaxed text-kohl/80">{config.invite.hi}</p>}
+        <p className="mt-5 font-card text-2xl font-semibold text-kohl">{event.hostNames}</p>
+        {showHi && <p className="mt-2 font-card-hindi text-lg leading-relaxed text-kohl/80">{config.invite.hi}</p>}
         {showEn && <p className="mt-1.5 text-[15px] leading-relaxed text-kohl/70 italic">{config.invite.en}</p>}
-        <h1 className="mt-5 font-display text-[2.6rem] leading-[1.05] font-bold text-maroon">{event.title}</h1>
+        <h1 className="mt-5 font-card text-[2.6rem] leading-[1.05] font-bold text-maroon">{event.title}</h1>
         <div className="foil-rule my-7" />
-        <p className="font-display text-2xl font-semibold text-kohl">{formatEventDate(event.startsAt, lang)}</p>
+        <p className="font-card text-2xl font-semibold text-kohl">{formatEventDate(event.startsAt, lang)}</p>
         <p className="mt-1 text-kohl/70">{formatEventTime(event.startsAt, lang)}</p>
         {event.venue && <p className="mt-4 text-lg leading-snug text-kohl">{event.venue}</p>}
         {event.mapUrl && (
@@ -58,7 +58,7 @@ export function InviteCard({ event, functions }: { event: Event; functions: Even
           <ul className="mt-7 space-y-3 text-left">
             {functions.map((f) => (
               <li key={f.id} className="flex items-baseline justify-between gap-3 border-b border-gold/30 pb-3 last:border-0">
-                <span className="font-display text-xl font-semibold text-maroon">{f.name}</span>
+                <span className="font-card text-xl font-semibold text-maroon">{f.name}</span>
                 <span className="text-right text-sm text-kohl/70">
                   {f.startsAt ? `${formatEventDate(f.startsAt, lang).split(",").slice(0, 2).join(",")}, ${formatEventTime(f.startsAt, lang)}` : ""}
                   {f.venue ? <span className="block">{f.venue}</span> : null}
@@ -67,7 +67,7 @@ export function InviteCard({ event, functions }: { event: Event; functions: Even
             ))}
           </ul>
         )}
-        {event.message && <p className="mt-7 font-display text-xl leading-snug text-kohl/80 italic">&ldquo;{event.message}&rdquo;</p>}
+        {event.message && <p className="mt-7 font-card text-xl leading-snug text-kohl/80 italic">&ldquo;{event.message}&rdquo;</p>}
       </div>
     </article>
   );

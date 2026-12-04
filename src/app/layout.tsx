@@ -1,6 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, Noto_Sans_Devanagari, Tiro_Devanagari_Hindi } from "next/font/google";
+import { Anek_Devanagari, Anek_Latin, Cormorant_Garamond, Tiro_Devanagari_Hindi } from "next/font/google";
 import "./globals.css";
+
+const anek = Anek_Latin({
+  variable: "--font-anek",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
+
+const anekDevanagari = Anek_Devanagari({
+  variable: "--font-anek-deva",
+  subsets: ["devanagari"],
+  axes: ["wdth"],
+});
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -8,21 +20,10 @@ const cormorant = Cormorant_Garamond({
   weight: ["500", "600", "700"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
 const tiro = Tiro_Devanagari_Hindi({
   variable: "--font-tiro",
   subsets: ["devanagari", "latin"],
   weight: "400",
-});
-
-const notoDevanagari = Noto_Sans_Devanagari({
-  variable: "--font-noto-devanagari",
-  subsets: ["devanagari"],
-  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s · Shagunly",
   },
   description:
-    "One beautiful link for your wedding, griha pravesh, naamkaran or any ceremony. Invite, RSVP, blessings and shagun by UPI.",
+    "One link for your wedding, griha pravesh, naamkaran or any ceremony. Invite, RSVP, blessings and shagun by UPI.",
   applicationName: "Shagunly",
 };
 
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${inter.variable} ${tiro.variable} ${notoDevanagari.variable} h-full antialiased`}
+      className={`${anek.variable} ${anekDevanagari.variable} ${cormorant.variable} ${tiro.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

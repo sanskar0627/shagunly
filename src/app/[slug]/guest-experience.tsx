@@ -90,7 +90,7 @@ export function GuestExperience({
           <span className="anim-pop mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-maroon text-gold">
             <IconCheck size={22} />
           </span>
-          <p className="font-display text-2xl font-semibold text-maroon">
+          <p className="text-2xl font-bold text-kohl">
             {guest.rsvpStatus === "no" ? t.rsvpThanksNo : t.rsvpThanks}
           </p>
           <p className="mt-1 text-ash">
@@ -228,7 +228,7 @@ function RsvpForm({
 
   return (
     <section className="rounded-3xl border border-gold/50 bg-white/85 p-6 shadow-sm">
-      <h2 className="font-display text-3xl font-semibold text-maroon">{condolence ? t.rsvpCondolence : t.rsvpTitle}</h2>
+      <h2 className="text-3xl font-bold text-kohl">{condolence ? t.rsvpCondolence : t.rsvpTitle}</h2>
       {!condolence && <p className="mt-1 text-ash">{t.rsvpSub}</p>}
       <div className="mt-5 space-y-4">
         <div className="grid grid-cols-3 gap-2">
@@ -352,7 +352,7 @@ function BlessingSheet({
           <span className="anim-pop mx-auto flex size-14 items-center justify-center rounded-full bg-maroon text-gold">
             <IconBlessing size={26} />
           </span>
-          <p className="mt-4 font-display text-2xl font-semibold text-maroon">{condolence ? t.condolenceThanks : t.blessingThanks}</p>
+          <p className="mt-4 text-2xl font-bold text-kohl">{condolence ? t.condolenceThanks : t.blessingThanks}</p>
           <Button variant="outline" className="mt-6 w-full" onClick={onClose}>
             {t.close}
           </Button>

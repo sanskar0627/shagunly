@@ -74,7 +74,7 @@ export default async function EventDashboardPage({ params, searchParams }: Props
             <p className="text-sm text-ash">
               {config.label.en}, {formatEventDate(event.startsAt)}
             </p>
-            <h1 className="truncate font-display text-4xl font-semibold text-maroon">{event.title}</h1>
+            <h1 className="truncate text-4xl font-bold text-kohl">{event.title}</h1>
           </div>
           <Link
             href={`/${event.slug}`}

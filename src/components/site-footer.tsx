@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { IconGitHub, IconGlobe, IconLinkedIn, IconX } from "@/components/icons";
-import { Coin } from "@/components/logo";
+import { Logo } from "@/components/logo";
 
 const MAKER_LINKS = [
   { href: "https://sanskarshukla.com", label: "Website", Icon: IconGlobe },
@@ -9,85 +9,87 @@ const MAKER_LINKS = [
   { href: "https://x.com/sanskar0627", label: "X", Icon: IconX },
 ];
 
-const PRODUCT_LINKS = [
-  { href: "/login?next=/dashboard/new", label: "Create an invite" },
-  { href: "/demo", label: "See a sample invite" },
-  { href: "/#how", label: "How it works" },
-  { href: "/#faq", label: "Questions" },
-  { href: "/login", label: "Sign in" },
+const COLUMNS = [
+  {
+    title: "Product",
+    links: [
+      { href: "/login?next=/dashboard/new", label: "Create an invite" },
+      { href: "/demo", label: "Sample invite" },
+      { href: "/#how", label: "How it works" },
+      { href: "/#faq", label: "FAQ" },
+    ],
+  },
+  {
+    title: "Ceremonies",
+    links: [
+      { href: "/login?next=/dashboard/new", label: "Wedding" },
+      { href: "/login?next=/dashboard/new", label: "Griha Pravesh" },
+      { href: "/login?next=/dashboard/new", label: "Naamkaran" },
+      { href: "/login?next=/dashboard/new", label: "Birthday" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { href: "/login", label: "Sign in" },
+      { href: "/dashboard", label: "My invites" },
+    ],
+  },
 ];
-
-const CEREMONIES = ["Wedding", "Griha Pravesh", "Naamkaran", "Annaprashan", "Mundan", "Birthday", "Prayer meet"];
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-maroon-ink text-ivory/75">
-      <div className="mx-auto max-w-6xl px-6 pt-16 pb-10">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="border-t border-line bg-stone">
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-8 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_repeat(3,1fr)]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <Coin className="size-9" />
-              <span className="font-display text-3xl font-semibold text-ivory">Shagunly</span>
-            </Link>
-            <p className="mt-4 max-w-sm leading-relaxed">
-              Invites, RSVPs, blessings and shagun for every Indian ceremony. Guests pay your UPI directly, we only keep the
-              record.
+            <Logo />
+            <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-ash">
+              Invites, RSVPs, blessings and shagun for every Indian family ceremony.
             </p>
-            <p className="mt-3 font-hindi text-lg text-gold-soft/90">आपका आशीर्वाद ही सबसे बड़ा तोहफ़ा है।</p>
           </div>
-          <nav aria-label="Product">
-            <h2 className="font-display text-xl text-ivory">Product</h2>
-            <ul className="mt-4 space-y-2.5">
-              {PRODUCT_LINKS.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="transition-colors hover:text-gold">
-                    {l.label}
-                  </Link>
+          {COLUMNS.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h2 className="text-sm font-semibold text-kohl">{col.title}</h2>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className="text-[15px] text-ash transition-colors hover:text-kohl">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="mt-14 flex flex-col-reverse gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-ash">© 2026 Shagunly. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <p className="text-sm text-ash">
+              Made by{" "}
+              <a href="https://sanskarshukla.com" target="_blank" rel="noreferrer" className="font-medium text-kohl hover:text-maroon">
+                Sanskar Shukla
+              </a>
+            </p>
+            <ul className="flex items-center gap-1">
+              {MAKER_LINKS.map(({ href, label, Icon }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="flex size-9 items-center justify-center rounded-lg text-ash transition-colors hover:bg-white hover:text-kohl"
+                  >
+                    <Icon size={18} />
+                  </a>
                 </li>
               ))}
             </ul>
-          </nav>
-          <div>
-            <h2 className="font-display text-xl text-ivory">Ceremonies</h2>
-            <ul className="mt-4 space-y-2.5">
-              {CEREMONIES.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
           </div>
         </div>
-
-        <div className="mt-14 flex flex-col gap-6 border-t border-ivory/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm">
-            Designed and built in Bhopal by{" "}
-            <a href="https://sanskarshukla.com" target="_blank" rel="noreferrer" className="font-semibold text-ivory underline decoration-gold/50 underline-offset-4 hover:decoration-gold">
-              Sanskar Shukla
-            </a>
-          </p>
-          <ul className="flex items-center gap-2">
-            {MAKER_LINKS.map(({ href, label, Icon }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="flex size-11 items-center justify-center rounded-full border border-ivory/15 text-ivory/80 transition hover:border-gold hover:text-gold"
-                >
-                  <Icon size={18} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="mt-6 text-xs text-ivory/40">© 2026 Shagunly. Made with care for every family occasion.</p>
       </div>
-      <p
-        aria-hidden
-        className="pointer-events-none -mb-[0.22em] text-center font-display text-[22vw] leading-none font-bold text-ivory/[0.04] md:text-[16rem]"
-      >
-        Shagunly
-      </p>
     </footer>
   );
 }

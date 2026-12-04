@@ -16,7 +16,7 @@ export default async function NewEventPage() {
           <IconArrowLeft size={18} />
           My invites
         </Link>
-        <h1 className="mt-3 font-display text-4xl font-semibold text-maroon">New invite</h1>
+        <h1 className="mt-3 text-4xl font-bold text-kohl">New invite</h1>
         <p className="mt-1 text-ash">Takes about 2 minutes.</p>
       </div>
       <div className="mx-auto max-w-xl px-5 pb-6">

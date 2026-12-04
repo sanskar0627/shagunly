@@ -24,7 +24,7 @@ export default async function DashboardPage() {
         </form>
       </header>
       <section className="mx-auto max-w-xl px-5 pb-10">
-        <h1 className="font-display text-4xl font-semibold text-maroon">My invites</h1>
+        <h1 className="text-4xl font-bold text-kohl">My invites</h1>
         <p className="mt-1 text-ash">Signed in as +91 {user.phone}</p>
         <Link href="/dashboard/new" className={buttonClass("primary", "mt-6 w-full")}>
           <IconPlus size={20} />
@@ -44,11 +44,11 @@ export default async function DashboardPage() {
                 href={`/dashboard/${event.id}`}
                 className="flex items-center gap-4 rounded-2xl border border-gold/40 bg-white/80 p-4 transition hover:border-gold hover:bg-white active:scale-[0.99]"
               >
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-maroon font-display text-2xl font-semibold text-gold">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-maroon text-2xl font-semibold text-gold">
                   {event.title.charAt(0)}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-display text-2xl font-semibold text-maroon">{event.title}</span>
+                  <span className="block truncate text-2xl font-bold text-kohl">{event.title}</span>
                   <span className="block text-sm text-ash">
                     {config.label.en}, {formatEventDate(event.startsAt)}
                   </span>

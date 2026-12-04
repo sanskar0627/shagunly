@@ -90,7 +90,7 @@ export function ShagunSheet({
           <span className="anim-pop mx-auto flex size-14 items-center justify-center rounded-full bg-maroon text-gold">
             <IconCheck size={26} />
           </span>
-          <p className="mt-4 font-display text-2xl font-semibold text-maroon">{t.shagunThanks}</p>
+          <p className="mt-4 text-2xl font-bold text-kohl">{t.shagunThanks}</p>
           <Button variant="outline" className="mt-6 w-full" onClick={onClose}>
             {t.close}
           </Button>

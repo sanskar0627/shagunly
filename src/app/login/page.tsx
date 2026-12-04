@@ -16,7 +16,7 @@ export default function LoginPage({ searchParams }: { searchParams: Promise<{ ne
           <Logo tone="ivory" />
         </Link>
         <div className="mt-10 hidden lg:block">
-          <h1 className="font-display text-6xl leading-[1.02] font-semibold">Welcome to the family register.</h1>
+          <h1 className="text-6xl leading-[1.02] font-semibold">Welcome to the family register.</h1>
           <ul className="mt-8 space-y-3 text-lg text-ivory/75">
             {["Your invites, RSVPs and blessings in one place", "Every shagun recorded, UPI and cash", "Free for families"].map((t) => (
               <li key={t} className="flex items-center gap-3">
@@ -30,7 +30,7 @@ export default function LoginPage({ searchParams }: { searchParams: Promise<{ ne
       </section>
       <section className="flex flex-1 items-start justify-center rounded-t-[32px] bg-ivory px-5 pt-10 pb-16 lg:items-center lg:rounded-none lg:rounded-l-[40px]">
         <div className="anim-unfold w-full max-w-sm">
-          <h2 className="font-display text-4xl font-semibold text-maroon">Sign in</h2>
+          <h2 className="text-4xl font-bold text-kohl">Sign in</h2>
           <p className="mt-2 mb-8 text-ash">Use your mobile number. We will send a 6 digit code.</p>
           <Suspense fallback={<div className="h-40" />}>
             <LoginForm searchParams={searchParams} firebaseEnabled={firebaseConfigured()} />

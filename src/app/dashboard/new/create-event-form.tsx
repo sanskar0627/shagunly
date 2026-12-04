@@ -118,7 +118,7 @@ export function CreateEventForm() {
               )}
             >
               <span>
-                <span className="block font-display text-xl font-semibold text-maroon">{o.label.en}</span>
+                <span className="block text-xl font-semibold text-maroon">{o.label.en}</span>
                 <span className="font-hindi text-kohl/70">{o.label.hi}</span>
               </span>
             </button>
