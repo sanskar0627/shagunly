@@ -1,27 +1,14 @@
 import Link from "next/link";
 import { Faq } from "@/components/landing/faq";
+import { Ceremonies } from "@/components/landing/ceremonies";
 import { HeroPhones } from "@/components/landing/hero-phones";
+import { Walkthrough } from "@/components/landing/walkthrough";
 import { IconArrowRight, IconCheck, IconLock } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { buttonClass } from "@/components/ui/button";
 
-const STEPS = [
-  { title: "Create your invite", body: "Pick the ceremony, add names, date, venue and functions. Hindi, English or both." },
-  { title: "Share one link", body: "Send it to family groups on WhatsApp. It opens instantly, with no app and no login." },
-  { title: "Guests reply and bless", body: "They RSVP for each function, leave a blessing, and can send shagun to your UPI." },
-  { title: "Confirm and thank", body: "Tick shagun as it reaches your bank, add cash envelopes, and send thank-yous." },
-];
 
-const CEREMONIES = [
-  ["Wedding", "विवाह"],
-  ["Griha Pravesh", "गृह प्रवेश"],
-  ["Naamkaran", "नामकरण"],
-  ["Annaprashan", "अन्नप्राशन"],
-  ["Mundan", "मुंडन"],
-  ["Birthday", "जन्मदिन"],
-  ["Prayer meet", "श्रद्धांजलि सभा"],
-];
 
 function RsvpMock() {
   return (
@@ -146,38 +133,20 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="border-y border-line bg-stone">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-5 py-6 text-[15px] text-ash sm:px-6">
-            {CEREMONIES.map(([en, hi]) => (
-              <span key={en} className="whitespace-nowrap">
-                <span className="font-medium text-kohl">{en}</span> <span className="font-hindi">{hi}</span>
-              </span>
-            ))}
-          </div>
-        </section>
-
-        <section id="how" className="scroll-mt-20">
+        <section id="how" className="scroll-mt-20 border-t border-line">
           <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:py-28">
-            <h2 className="max-w-xl text-4xl leading-tight font-bold sm:text-5xl">From invite to thank-you, in four steps.</h2>
-            <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-10">
-              <span aria-hidden className="absolute top-[15px] right-0 left-0 hidden h-px bg-line md:block" />
-              <span aria-hidden className="absolute top-2 bottom-2 left-[15px] w-px bg-line md:hidden" />
-              {STEPS.map((step, i) => (
-                <li key={step.title} className="relative flex gap-5 md:block">
-                  <span className="relative z-10 flex size-[31px] shrink-0 items-center justify-center rounded-full bg-maroon text-sm font-semibold text-ivory tabular-nums ring-[6px] ring-white">
-                    {i + 1}
-                  </span>
-                  <div className="md:mt-6">
-                    <h3 className="text-xl font-bold">{step.title}</h3>
-                    <p className="mt-2 text-[16px] leading-relaxed text-ash">{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <h2 className="max-w-2xl text-4xl leading-tight font-bold sm:text-5xl">From the first invite to the last thank-you.</h2>
+            <div className="mt-12">
+              <Walkthrough />
+            </div>
           </div>
         </section>
 
-        <section className="bg-stone">
+        <section id="ceremonies" className="scroll-mt-20 bg-stone py-20 lg:py-28">
+          <Ceremonies />
+        </section>
+
+        <section>
           <div className="mx-auto max-w-6xl space-y-24 px-5 py-20 sm:px-6 lg:space-y-32 lg:py-28">
             {FEATURES.map(({ title, body, points, Mock }, i) => (
               <div key={title} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">

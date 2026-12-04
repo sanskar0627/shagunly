@@ -116,3 +116,45 @@ h1, h2, h3 {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+@keyframes walk-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.scene * { transform-box: fill-box; }
+@keyframes sc-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes sc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes sc-trunk { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+@keyframes sc-petal {
+  0% { transform: translate(0, -20px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(18px, 300px) rotate(260deg); opacity: 0; }
+}
+@keyframes sc-flicker { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(0.92, 1.08); } 60% { transform: scale(1.05, 0.95); } }
+@keyframes sc-rock { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes sc-steam { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: 0.8; } 100% { transform: translateY(-22px); opacity: 0; } }
+@keyframes sc-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@keyframes sc-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes sc-glow { 0%, 100% { opacity: 0.35; transform: scale(0.92); } 50% { opacity: 0.6; transform: scale(1.05); } }
+
+.sc-sway { transform-origin: 50% 0%; animation: sc-sway 4s ease-in-out infinite; }
+.sc-bob { animation: sc-bob 3.2s ease-in-out infinite; }
+.sc-trunk { transform-origin: 20% 0%; animation: sc-trunk 3.2s ease-in-out infinite; }
+.sc-petal { animation: sc-petal 6s linear infinite; }
+.sc-flicker { transform-origin: 50% 100%; animation: sc-flicker 1.4s ease-in-out infinite; }
+.sc-rock { transform-origin: 50% 0%; animation: sc-rock 3.6s ease-in-out infinite; }
+.sc-steam { animation: sc-steam 2.8s ease-out infinite; }
+.sc-float { transform-origin: 50% 100%; animation: sc-float 4.5s ease-in-out infinite; }
+.sc-twinkle { transform-origin: center; animation: sc-twinkle 2.6s ease-in-out infinite; }
+.sc-glow { transform-origin: center; animation: sc-glow 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation: none !important; }
+  .sc-petal { opacity: 0; }
+}
+
+.rail-pad {
+  padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 1.5rem));
+  scroll-padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 1.5rem));
+}
