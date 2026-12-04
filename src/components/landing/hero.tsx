@@ -6,66 +6,63 @@ import { PHOTOS } from "@/lib/photos";
 
 export function Hero() {
   return (
-    <section className="px-3 pt-3 sm:px-4">
-      <div className="relative isolate mx-auto max-w-[88rem] overflow-hidden rounded-[28px] bg-kohl sm:rounded-[36px]">
-        <Image
-          src={PHOTOS.haldiShower}
-          alt="A bride laughing as family shower her with flowers and water at her haldi"
-          fill
-          priority
-          sizes="100vw"
-          className="anim-hero-photo -z-10 object-cover object-[70%_30%]"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#1e070d] via-[#1e070d]/55 to-[#1e070d]/10 lg:bg-gradient-to-r lg:from-[#1e070d]/90 lg:via-[#1e070d]/45 lg:to-transparent" />
+    <section className="overflow-hidden">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-12 pb-20 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:gap-10 lg:pt-16 lg:pb-28">
+        <div className="anim-rise-1">
+          <h1 className="text-[2.7rem] leading-[1.02] font-bold tracking-[-0.035em] text-kohl sm:text-6xl lg:text-[4.2rem]">
+            Invite the family. Keep every blessing.
+          </h1>
+          <p className="mt-5 font-hindi text-xl text-maroon sm:text-2xl">निमंत्रण, आशीर्वाद और शगुन, एक ही लिंक में।</p>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-ash">
+            One WhatsApp link for the invite, RSVPs and shagun straight to your UPI.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link href="/login?next=/dashboard/new" className={buttonClass("primary", "px-7 text-[17px]")}>
+              Create your invite, free
+            </Link>
+            <Link href="/demo" className={buttonClass("outline", "px-7 text-[17px]")}>
+              See a sample
+            </Link>
+          </div>
+          <p className="mt-6 text-sm text-ash">No app for guests. Money goes to your UPI, never through us.</p>
+        </div>
 
-        <div className="grid min-h-[min(88svh,760px)] items-end gap-10 px-6 pt-40 pb-8 sm:px-12 sm:pb-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:px-16 lg:py-20">
-          <div className="anim-rise-1 max-w-xl text-ivory">
-            <h1 className="text-[2.6rem] leading-[1.02] font-bold tracking-[-0.035em] sm:text-6xl lg:text-[4.4rem]">
-              Invite the family. Keep every blessing.
-            </h1>
-            <p className="mt-4 font-hindi text-xl text-gold-soft sm:text-2xl">निमंत्रण, आशीर्वाद और शगुन, एक ही लिंक में।</p>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-ivory/80">
-              One WhatsApp link for the invite, RSVPs and shagun straight to your UPI.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/login?next=/dashboard/new" className={buttonClass("gold", "px-7 text-[17px]")}>
-                Create your invite, free
-              </Link>
-              <Link
-                href="/demo"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-white/10 px-7 text-[17px] font-semibold text-ivory ring-1 ring-white/25 backdrop-blur-md transition hover:bg-white/20"
-              >
-                See a sample
-              </Link>
-            </div>
+        <div className="anim-rise-2 relative mx-auto w-full max-w-[460px] lg:mr-0">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-gold-soft">
+            <Image
+              src={PHOTOS.haldiSmile}
+              alt="A bride smiling at her haldi, framed by marigold garlands"
+              fill
+              priority
+              sizes="(min-width: 1024px) 460px, 92vw"
+              className="anim-hero-photo object-cover object-[50%_30%]"
+            />
           </div>
 
-          <div className="relative hidden h-[460px] lg:block" aria-hidden>
-            <div className="anim-rise-2 absolute top-6 right-4 w-[270px] rotate-[3deg] rounded-[22px] bg-maroon p-1.5 shadow-2xl">
-              <div className="rounded-[17px] border border-gold/60 bg-ivory px-5 py-6 text-center">
-                <p className="font-card text-[14px] text-maroon/80 italic">The Sharma and Verma families</p>
-                <p className="mt-1 font-card-hindi text-[13px] text-kohl/70">शुभ विवाह में सादर आमंत्रित</p>
-                <p className="mt-3 font-card text-[34px] leading-none font-bold text-maroon">Priya &amp; Rahul</p>
-                <div className="foil-rule mx-auto my-4 w-32" />
-                <p className="font-card text-[17px] font-semibold text-kohl">Sunday, 14 February</p>
-                <p className="text-[11px] text-ash">Sagar Lawns, Bhopal</p>
-                <span className="mt-4 inline-flex rounded-full bg-maroon px-5 py-2 text-[12px] font-semibold text-ivory">RSVP</span>
-              </div>
-            </div>
-            <div className="anim-chip-1 absolute top-[340px] right-[230px] flex w-[250px] items-center gap-3 rounded-2xl bg-white/95 p-3 shadow-2xl backdrop-blur">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-maroon text-gold">
-                <IconCoin size={18} weight="bold" />
-              </span>
-              <span className="text-[13px] leading-tight text-kohl">
-                <span className="block font-semibold">Sunita Sharma sent ₹501</span>
-                <span className="text-ash">Straight to your UPI</span>
-              </span>
-            </div>
-            <div className="anim-chip-2 absolute right-[40px] bottom-6 flex items-center gap-2.5 rounded-full bg-white/95 py-2 pr-4 pl-2 shadow-2xl backdrop-blur">
-              <span className="flex size-7 items-center justify-center rounded-full bg-[#2fbf71] text-white">
-                <IconCheck size={14} weight="bold" />
-              </span>
-              <span className="text-[13px] font-semibold text-kohl">142 families coming</span>
+          <div className="anim-chip-1 absolute -top-4 -right-2 flex items-center gap-3 rounded-2xl bg-white p-3 pr-4 shadow-[0_24px_50px_-20px_rgba(42,11,18,0.45)] ring-1 ring-line sm:-right-10">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-maroon text-gold">
+              <IconCoin size={18} weight="bold" />
+            </span>
+            <span className="text-[13px] leading-tight text-kohl">
+              <span className="block font-semibold">Sunita Sharma sent ₹501</span>
+              <span className="text-ash">Straight to your UPI</span>
+            </span>
+          </div>
+
+          <div className="anim-chip-2 absolute bottom-24 -left-2 flex items-center gap-2.5 rounded-full bg-white py-2 pr-4 pl-2 shadow-[0_24px_50px_-20px_rgba(42,11,18,0.45)] ring-1 ring-line sm:-left-12">
+            <span className="flex size-7 items-center justify-center rounded-full bg-[#2fbf71] text-white">
+              <IconCheck size={14} weight="bold" />
+            </span>
+            <span className="text-[13px] font-semibold text-kohl">142 families coming</span>
+          </div>
+
+          <div className="anim-chip-3 absolute -right-2 -bottom-8 w-[210px] rotate-[3deg] rounded-[20px] bg-maroon p-1.5 shadow-[0_30px_60px_-20px_rgba(42,11,18,0.55)] sm:-right-8">
+            <div className="rounded-[15px] border border-gold/60 bg-ivory px-4 py-4 text-center">
+              <p className="font-card-hindi text-[11px] text-kohl/70">शुभ विवाह</p>
+              <p className="mt-1 font-card text-[26px] leading-none font-bold text-maroon">Priya &amp; Rahul</p>
+              <div className="foil-rule mx-auto my-2.5 w-20" />
+              <p className="font-card text-[14px] font-semibold text-kohl">Sunday, 14 February</p>
+              <span className="mt-3 inline-flex rounded-full bg-maroon px-4 py-1.5 text-[11px] font-semibold text-ivory">RSVP</span>
             </div>
           </div>
         </div>

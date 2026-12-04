@@ -217,3 +217,4 @@ h1, h2, h3 {
 .anim-hero-photo { animation: hero-photo 2.4s var(--ease-out-soft) both; }
 .anim-chip-1 { animation: chip-in 0.8s var(--ease-out-soft) 0.9s both; }
 .anim-chip-2 { animation: chip-in 0.8s var(--ease-out-soft) 1.3s both; }
+.anim-chip-3 { animation: chip-in 0.8s var(--ease-out-soft) 1.6s both; }

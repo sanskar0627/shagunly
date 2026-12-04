@@ -96,11 +96,11 @@ export function ScrollStory() {
   }, [tap, p]);
 
   const focus = focusAt(p);
-  const entryZoom = 1 + smooth(enter) * 1.4;
+  const rise = smooth(enter);
   const exit = smooth(clamp((p - 0.965) / 0.035));
-  const zoom = fit * entryZoom * focus.zoom * (1 - exit * 0.12);
-  const originX = enter > 0 ? 50 : focus.x;
-  const originY = enter > 0 ? 18 : focus.y;
+  const zoom = fit * (1 - rise * 0.12) * focus.zoom * (1 - exit * 0.12);
+  const originX = focus.x;
+  const originY = focus.y;
 
   return (
     <section ref={section} id="how" className="relative h-[560vh] bg-stone" aria-label="How Shagunly works">
@@ -111,7 +111,7 @@ export function ScrollStory() {
             style={{
               width: FRAME_W,
               height: FRAME_H,
-              transform: `scale(${zoom})`,
+              transform: `translateY(${rise * 70}vh) scale(${zoom})`,
               transformOrigin: `${originX}% ${originY}%`,
               transition: "transform-origin 0.4s ease",
               willChange: "transform",
