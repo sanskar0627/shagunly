@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { CreateScene, RegisterScene, RsvpScene, ShagunScene, ShareScene } from "./screens";
-import { SCENES, clamp, sceneOpacity, seg } from "./timeline";
+import { SCENES, clamp, sceneOpacity } from "./timeline";
 
 const TAPS = [
   { id: "create-wedding", at: 0.045 },
@@ -18,10 +18,33 @@ const TAPS = [
   { id: "register-thank", at: 0.922 },
 ];
 
+const FOCUS = [
+  { from: 0.055, to: 0.17, zoom: 1.32, x: 50, y: 62 },
+  { from: 0.46, to: 0.575, zoom: 1.28, x: 50, y: 45 },
+  { from: 0.615, to: 0.665, zoom: 1.22, x: 50, y: 42 },
+  { from: 0.685, to: 0.775, zoom: 1.3, x: 50, y: 82 },
+  { from: 0.835, to: 0.96, zoom: 1.24, x: 50, y: 24 },
+];
+
 const SCREENS = [CreateScene, ShareScene, RsvpScene, ShagunScene, RegisterScene];
 
 const SCREEN_W = 280;
 const SCREEN_H = 600;
+const FRAME_W = SCREEN_W + 20;
+const FRAME_H = SCREEN_H + 20;
+
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+function focusAt(p: number) {
+  const ramp = 0.025;
+  for (const f of FOCUS) {
+    if (p > f.from - ramp && p < f.to + ramp) {
+      const t = Math.min(clamp((p - (f.from - ramp)) / ramp), clamp((f.to + ramp - p) / ramp));
+      return { zoom: 1 + (f.zoom - 1) * smooth(t), x: f.x, y: f.y };
+    }
+  }
+  return { zoom: 1, x: 50, y: 50 };
+}
 
 export function ScrollStory() {
   const section = useRef<HTMLElement>(null);
@@ -39,11 +62,9 @@ export function ScrollStory() {
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      const total = rect.height - vh;
-      setP(clamp(-rect.top / total));
+      setP(clamp(-rect.top / (rect.height - vh)));
       setEnter(clamp(rect.top / vh));
-      const reserve = window.innerWidth < 1024 ? 190 : 110;
-      setFit(Math.min(1, (vh - reserve) / (SCREEN_H + 20)));
+      setFit(Math.min(1.12, (vh - 72) / FRAME_H, (window.innerWidth - 32) / FRAME_W));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -63,12 +84,8 @@ export function ScrollStory() {
 
   useLayoutEffect(() => {
     const root = screen.current;
-    if (!tap || !root) {
-      setFinger(null);
-      return;
-    }
-    const target = root.querySelector<HTMLElement>(`[data-tap="${tap.id}"]`);
-    if (!target) {
+    const target = tap && root ? root.querySelector<HTMLElement>(`[data-tap="${tap.id}"]`) : null;
+    if (!root || !target) {
       setFinger(null);
       return;
     }
@@ -78,55 +95,34 @@ export function ScrollStory() {
     setFinger({ x: (t.left + t.width / 2 - r.left) / scale, y: (t.top + t.height / 2 - r.top) / scale });
   }, [tap, p]);
 
-  const active = SCENES.findIndex((s) => p >= s.from && p < s.to);
-  const tilt = enter;
+  const focus = focusAt(p);
+  const entryZoom = 1 + smooth(enter) * 1.4;
+  const exit = smooth(clamp((p - 0.965) / 0.035));
+  const zoom = fit * entryZoom * focus.zoom * (1 - exit * 0.12);
+  const originX = enter > 0 ? 50 : focus.x;
+  const originY = enter > 0 ? 18 : focus.y;
 
   return (
-    <section ref={section} id="how" className="relative h-[520vh] scroll-mt-0 bg-stone" aria-label="How Shagunly works">
-      <div className="sticky top-0 flex h-svh flex-col items-center justify-center gap-6 overflow-hidden px-5 lg:flex-row lg:gap-24">
-        <div className="w-full max-w-sm text-center lg:text-left">
-          <div className="hidden gap-1.5 lg:flex">
-            {SCENES.map((s) => (
-              <span key={s.caption} className="h-1 w-10 overflow-hidden rounded-full bg-line">
-                <span className="block h-full origin-left bg-maroon" style={{ transform: `scaleX(${seg(p, s.from, s.to)})` }} />
-              </span>
-            ))}
-          </div>
-          <div className="relative mt-0 h-[76px] lg:mt-8 lg:h-[150px]">
-            {SCENES.map((s, i) => (
-              <div
-                key={s.caption}
-                className="absolute inset-0 transition-all duration-500 ease-out"
-                style={{
-                  opacity: i === Math.max(active, 0) ? 1 : 0,
-                  transform: `translateY(${i === Math.max(active, 0) ? 0 : i < active ? -16 : 16}px)`,
-                }}
-                aria-hidden={i !== active}
-              >
-                <p className="text-[28px] leading-[1.05] font-bold tracking-tight text-kohl lg:text-[52px]">{s.caption}</p>
-                <p className="mt-2 font-hindi text-base text-maroon lg:text-xl">{s.hi}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div style={{ width: (SCREEN_W + 20) * fit, height: (SCREEN_H + 20) * fit }} className="shrink-0">
+    <section ref={section} id="how" className="relative h-[560vh] bg-stone" aria-label="How Shagunly works">
+      <div className="sticky top-0 h-svh overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_50%,rgba(224,177,90,0.18),transparent_70%)]" />
+        <div className="absolute inset-0 flex items-center justify-center">
           <div
-            className="origin-top-left"
             style={{
-              transform: `scale(${fit}) perspective(1400px) rotateX(${tilt * 22}deg) rotateY(${-tilt * 16}deg) translateY(${tilt * 40}px)`,
-              width: SCREEN_W + 20,
-              height: SCREEN_H + 20,
+              width: FRAME_W,
+              height: FRAME_H,
+              transform: `scale(${zoom})`,
+              transformOrigin: `${originX}% ${originY}%`,
+              transition: "transform-origin 0.4s ease",
+              willChange: "transform",
             }}
           >
-            <div className="h-full w-full rounded-[52px] bg-[#1b1416] p-[10px] shadow-[0_50px_100px_-30px_rgba(42,11,18,0.5),inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+            <div className="h-full w-full rounded-[52px] bg-[#1b1416] p-[10px] shadow-[0_60px_120px_-40px_rgba(42,11,18,0.55),inset_0_0_0_1px_rgba(255,255,255,0.08)]">
               <div ref={screen} className="relative h-full w-full overflow-hidden rounded-[42px] bg-white">
                 <div className="absolute top-3 left-1/2 z-40 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-[#1b1416]" />
                 <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex h-11 items-center justify-between px-7 pt-1 text-[12px] font-semibold text-kohl">
                   <span>9:41</span>
-                  <span className="flex items-center gap-1">
-                    <span className="h-2.5 w-4 rounded-[3px] bg-kohl/80" />
-                  </span>
+                  <span className="h-2.5 w-4 rounded-[3px] bg-kohl/80" />
                 </div>
                 {SCREENS.map((Screen, i) => {
                   const o = sceneOpacity(p, SCENES[i].from, SCENES[i].to);
@@ -145,7 +141,7 @@ export function ScrollStory() {
                   >
                     <span
                       className={cn(
-                        "absolute inset-0 rounded-full bg-kohl/25 ring-2 ring-white/80 backdrop-blur-[1px] transition-transform duration-150",
+                        "absolute inset-0 rounded-full bg-kohl/25 ring-2 ring-white/80 transition-transform duration-150",
                         pressing ? "scale-75" : "scale-100",
                       )}
                     />
@@ -156,6 +152,16 @@ export function ScrollStory() {
               </div>
             </div>
           </div>
+        </div>
+        <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-1.5" aria-hidden>
+          {SCENES.map((s) => {
+            const t = clamp((p - s.from) / (s.to - s.from));
+            return (
+              <span key={s.caption} className="h-1 w-8 overflow-hidden rounded-full bg-kohl/10">
+                <span className="block h-full origin-left bg-maroon" style={{ transform: `scaleX(${t})` }} />
+              </span>
+            );
+          })}
         </div>
       </div>
     </section>

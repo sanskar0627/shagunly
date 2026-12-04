@@ -5,12 +5,14 @@ import { HeroPhones } from "@/components/landing/hero-phones";
 import { ScrollStory } from "@/components/landing/story/scroll-story";
 import { TryShagun } from "@/components/landing/try-shagun";
 import { SiteFooter } from "@/components/site-footer";
+import { ScrollTopOnLoad } from "@/components/scroll-top-on-load";
 import { SiteHeader } from "@/components/site-header";
 import { buttonClass } from "@/components/ui/button";
 
 export default function Home() {
   return (
     <>
+      <ScrollTopOnLoad />
       <SiteHeader />
       <main>
         <section className="overflow-hidden">
@@ -39,7 +41,7 @@ export default function Home() {
 
         <ScrollStory />
 
-        <section id="ceremonies" className="scroll-mt-20 py-20 lg:py-28">
+        <section id="ceremonies" className="scroll-mt-20 overflow-hidden py-20 lg:py-28">
           <Ceremonies />
         </section>
 
