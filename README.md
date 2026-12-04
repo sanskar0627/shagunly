@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shagunly
 
-## Getting Started
+One shareable link for any Indian ceremony: a beautiful invite, RSVP, blessings, a wishlist and shagun sent by UPI straight to the host.
 
-First, run the development server:
+Shagunly never touches money. Guests pay the host's own UPI ID through their UPI app.
+
+## Stack
+
+- Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4
+- Postgres with Drizzle ORM
+- Phone OTP login with Firebase Auth, sealed cookie sessions with iron-session
+- UPI intent links and QR codes, no payment gateway
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env
+pnpm db:up
+pnpm db:migrate
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without Firebase keys in `.env`, login runs in dev mode: any Indian mobile number works and the OTP is `123456`. Dev login is disabled in production.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | What it does |
+|---|---|
+| `pnpm dev` | Start the dev server |
+| `pnpm build` | Production build |
+| `pnpm typecheck` | TypeScript check |
+| `pnpm lint` | ESLint |
+| `pnpm db:up` | Start local Postgres in Docker on port 5433 |
+| `pnpm db:generate` | Generate a migration from the schema |
+| `pnpm db:migrate` | Apply migrations |
+| `pnpm db:studio` | Open Drizzle Studio |
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Who | What |
+|---|---|---|
+| `/` | Everyone | Landing page |
+| `/login` | Host | Phone OTP sign in |
+| `/dashboard` | Host | List of invites |
+| `/dashboard/new` | Host | Create invite wizard |
+| `/dashboard/[id]` | Host | Share, RSVPs, shagun confirm, cash entry, blessings, wishlist |
+| `/dashboard/[id]/export` | Host | Lena-dena register as CSV |
+| `/[slug]` | Guest | Invite, RSVP, blessings, shagun, wishlist |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Money rules
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Amounts are stored as integer paise.
+- A guest tapping "I have sent" creates a `claimed` contribution. Only host-confirmed amounts count.
+- Amounts are visible only to the host.
