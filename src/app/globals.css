@@ -2,7 +2,8 @@
 
 @theme {
   --color-maroon: #5e0f22;
-  --color-maroon-deep: #3f0816;
+  --color-maroon-deep: #3a0714;
+  --color-maroon-ink: #24040c;
   --color-gold: #e0b15a;
   --color-gold-soft: #f2dcae;
   --color-ivory: #fcf4e4;
@@ -13,10 +14,12 @@
   --font-display: var(--font-cormorant), var(--font-tiro), serif;
   --font-sans: var(--font-inter), var(--font-noto-devanagari), system-ui, sans-serif;
   --font-hindi: var(--font-tiro), var(--font-noto-devanagari), serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -24,6 +27,18 @@ body {
   color: var(--color-kohl);
   font-family: var(--font-sans);
   font-size: 16px;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-kohl);
 }
 
 .foil-rule {
@@ -37,6 +52,21 @@ body {
   background-size: 14px 14px;
 }
 
+.velvet {
+  background-color: var(--color-maroon);
+  background-image:
+    radial-gradient(120% 80% at 50% 0%, rgba(224, 177, 90, 0.14), transparent 60%),
+    radial-gradient(rgba(252, 244, 228, 0.05) 1px, transparent 1px);
+  background-size: auto, 16px 16px;
+}
+
+.foil-text {
+  background: linear-gradient(180deg, #f6dda0 0%, #e0b15a 55%, #b8873a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .theme-condolence {
   --color-maroon: #4a4845;
   --color-maroon-deep: #2f2d2b;
@@ -44,4 +74,57 @@ body {
   --color-gold-soft: #dedad3;
   --color-ivory: #f6f4f0;
   --color-ivory-deep: #ebe8e2;
+}
+
+@keyframes envelope-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+}
+@keyframes flap-open {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(180deg); }
+}
+@keyframes card-rise {
+  from { transform: translateY(58%); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+}
+@keyframes coin-drop {
+  0% { opacity: 0; transform: translateY(-40px) rotate(-30deg); }
+  70% { opacity: 1; transform: translateY(4px) rotate(8deg); }
+}
+@keyframes unfold {
+  from { opacity: 0; transform: perspective(900px) rotateX(-14deg) translateY(18px); }
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+}
+
+.anim-envelope { animation: envelope-in 0.9s var(--ease-out-soft) 0.1s both; }
+.anim-flap { transform-origin: top; transform: rotateX(180deg); animation: flap-open 0.8s var(--ease-out-soft) 0.8s both; }
+.anim-card { animation: card-rise 1s var(--ease-out-soft) 1.35s both; }
+.anim-toast-1 { animation: toast-in 0.6s var(--ease-out-soft) 2.2s both; }
+.anim-toast-2 { animation: toast-in 0.6s var(--ease-out-soft) 2.9s both; }
+.anim-toast-3 { animation: toast-in 0.6s var(--ease-out-soft) 3.6s both; }
+.anim-coin { animation: coin-drop 0.9s var(--ease-out-soft) 3.5s both; }
+.anim-hero-copy { animation: fade-in 0.8s ease-out both; }
+.anim-unfold { animation: unfold 0.9s var(--ease-out-soft) both; }
+.anim-sheet { animation: sheet-up 0.38s var(--ease-out-soft) both; }
+.anim-backdrop { animation: fade-in 0.25s ease-out both; }
+.anim-pop { animation: pop 0.45s var(--ease-out-soft) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }
