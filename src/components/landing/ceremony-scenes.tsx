@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 const INK = "#3B1219";
 const O = { stroke: INK, strokeWidth: 2, strokeLinejoin: "round", strokeLinecap: "round" } as const;
+const r2 = (n: number) => Math.round(n * 100) / 100;
 const d = (s: number): CSSProperties => ({ animationDelay: `${s}s` });
 
 function Scene({ id, from, to, children }: { id: string; from: string; to: string; children: ReactNode }) {
@@ -151,7 +152,7 @@ export function GrihaPraveshScene() {
       <g className="c-sun" style={{ transformOrigin: "196px 54px" }}>
         {Array.from({ length: 12 }, (_, i) => {
           const a = (i / 12) * Math.PI * 2;
-          return <path key={i} d={`M${196 + Math.cos(a) * 24} ${54 + Math.sin(a) * 24} L${196 + Math.cos(a) * 32} ${54 + Math.sin(a) * 32}`} stroke="#E8B04B" strokeWidth="2.4" strokeLinecap="round" />;
+          return <path key={i} d={`M${r2(196 + Math.cos(a) * 24)} ${r2(54 + Math.sin(a) * 24)} L${r2(196 + Math.cos(a) * 32)} ${r2(54 + Math.sin(a) * 32)}`} stroke="#E8B04B" strokeWidth="2.4" strokeLinecap="round" />;
         })}
       </g>
       <circle cx="196" cy="54" r="18" fill="#FFD46B" {...O} strokeWidth={1.6} />
@@ -191,7 +192,7 @@ export function GrihaPraveshScene() {
       <g transform="translate(150 256)">
         {Array.from({ length: 10 }, (_, i) => {
           const a = (i / 10) * Math.PI * 2;
-          return <circle key={i} cx={Math.cos(a) * 15} cy={Math.sin(a) * 5} r="3" fill={["#EE8FA6", "#F29A2E", "#6AA067", "#7A1B33", "#FFC857"][i % 5]} />;
+          return <circle key={i} cx={r2(Math.cos(a) * 15)} cy={r2(Math.sin(a) * 5)} r="3" fill={["#EE8FA6", "#F29A2E", "#6AA067", "#7A1B33", "#FFC857"][i % 5]} />;
         })}
         <circle r="3.5" fill="#E8B04B" {...O} strokeWidth={1} />
       </g>
