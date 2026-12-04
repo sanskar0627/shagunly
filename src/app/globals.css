@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-maroon: #5e0f22;
+  --color-maroon-deep: #3f0816;
+  --color-gold: #e0b15a;
+  --color-gold-soft: #f2dcae;
+  --color-ivory: #fcf4e4;
+  --color-ivory-deep: #f5e8cf;
+  --color-kohl: #2a0b12;
+  --color-ash: #6b6560;
+  --color-mist: #ecebe8;
+  --font-display: var(--font-cormorant), var(--font-tiro), serif;
+  --font-sans: var(--font-inter), var(--font-noto-devanagari), system-ui, sans-serif;
+  --font-hindi: var(--font-tiro), var(--font-noto-devanagari), serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-kohl);
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+.foil-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.paper {
+  background-color: var(--color-ivory);
+  background-image: radial-gradient(rgba(94, 15, 34, 0.035) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.theme-condolence {
+  --color-maroon: #4a4845;
+  --color-maroon-deep: #2f2d2b;
+  --color-gold: #a8a39b;
+  --color-gold-soft: #dedad3;
+  --color-ivory: #f6f4f0;
+  --color-ivory-deep: #ebe8e2;
 }

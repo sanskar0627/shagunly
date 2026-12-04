@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",
+    "firebase": "^13.4.0",
     "iron-session": "^9.1.1",
     "jose": "^6.2.19",
     "next": "16.5.0",

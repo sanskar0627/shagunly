@@ -1,69 +1,73 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Coin, Logo } from "@/components/logo";
+import { buttonClass } from "@/components/ui/button";
+import { OCCASION_LIST } from "@/lib/occasions";
+
+const STEPS = [
+  { title: "Create in 2 minutes", body: "Pick the ceremony, add names, date and venue. Hindi, English or both." },
+  { title: "Share one link", body: "Send it on WhatsApp. Guests open it instantly, no app, no login." },
+  { title: "RSVP, blessings, shagun", body: "Guests RSVP, leave blessings and send shagun straight to your UPI." },
+  { title: "Your lena-dena diary", body: "See who came and who gave, confirm amounts, and keep the record forever." },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="paper min-h-dvh">
+      <header className="mx-auto flex max-w-xl items-center justify-between px-5 py-5">
+        <Logo />
+        <Link href="/login" className="text-sm font-semibold text-maroon">
+          Sign in
+        </Link>
+      </header>
+
+      <section className="mx-auto max-w-xl px-5 pt-6 pb-10 text-center">
+        <Coin className="mx-auto size-14" />
+        <h1 className="mt-5 font-display text-5xl leading-[1.05] font-semibold text-maroon">
+          Invite, bless and give shagun, in one link
+        </h1>
+        <p className="mt-3 font-hindi text-xl text-kohl/80">हर शुभ अवसर के लिए एक सुंदर निमंत्रण</p>
+        <p className="mt-4 text-lg text-kohl/75">
+          Beautiful invites for weddings, griha pravesh, naamkaran and every Indian ceremony. Guests RSVP and
+          send shagun by UPI, straight to your bank.
+        </p>
+        <Link href="/login?next=/dashboard/new" className={buttonClass("primary", "mt-8 w-full text-lg")}>
+          Create your invite, free
+        </Link>
+        <p className="mt-3 text-sm text-ash">Shagunly never touches your money. Guests pay your UPI directly.</p>
+      </section>
+
+      <section className="mx-auto max-w-xl px-5 pb-10">
+        <div className="foil-rule mb-8" />
+        <div className="flex flex-wrap justify-center gap-2">
+          {OCCASION_LIST.map((o) => (
+            <span
+              key={o.key}
+              className="rounded-full border border-gold/50 bg-white/70 px-3 py-1.5 text-sm text-kohl/80"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              {o.emoji} {o.label.en} · <span className="font-hindi">{o.label.hi}</span>
+            </span>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="mx-auto max-w-xl space-y-4 px-5 pb-16">
+        {STEPS.map((step, i) => (
+          <div key={step.title} className="flex gap-4 rounded-2xl border border-gold/40 bg-white/70 p-5">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-maroon font-display text-lg text-gold">
+              {i + 1}
+            </span>
+            <div>
+              <h2 className="font-display text-2xl font-semibold text-maroon">{step.title}</h2>
+              <p className="mt-1 text-kohl/75">{step.body}</p>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <footer className="bg-maroon px-5 py-8 text-center text-ivory/80">
+        <Logo tone="ivory" className="justify-center" />
+        <p className="mt-3 font-hindi text-gold-soft">आपका आशीर्वाद ही सबसे बड़ा तोहफ़ा है।</p>
+      </footer>
+    </main>
   );
 }
