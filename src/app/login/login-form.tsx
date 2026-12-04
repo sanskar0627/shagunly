@@ -43,8 +43,12 @@ export function LoginForm({
     if (!/^\d{6}$/.test(code)) return setError("Enter the 6 digit OTP.");
     startTransition(async () => {
       if (!firebaseEnabled) {
-        const result = await signInWithDevOtp(phone, code, next);
-        if (result) setError(result.error);
+        try {
+          const result = await signInWithDevOtp(phone, code, next);
+          if (result) setError(result.error);
+        } catch {
+          setError("Could not reach the server. Check your connection and try again.");
+        }
         return;
       }
       try {
