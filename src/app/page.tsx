@@ -1,107 +1,12 @@
 import Link from "next/link";
-import { Faq } from "@/components/landing/faq";
 import { Ceremonies } from "@/components/landing/ceremonies";
+import { Faq } from "@/components/landing/faq";
 import { HeroPhones } from "@/components/landing/hero-phones";
-import { Walkthrough } from "@/components/landing/walkthrough";
-import { IconArrowRight, IconCheck, IconLock } from "@/components/icons";
+import { ScrollStory } from "@/components/landing/story/scroll-story";
+import { TryShagun } from "@/components/landing/try-shagun";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { buttonClass } from "@/components/ui/button";
-
-
-
-function RsvpMock() {
-  return (
-    <div className="mx-auto w-full max-w-sm rounded-3xl bg-white p-6 shadow-[0_30px_70px_-28px_rgba(42,11,18,0.32)]">
-      <p className="text-xl font-bold">Will you join us?</p>
-      <div className="mt-4 grid grid-cols-3 gap-2 text-sm font-medium">
-        <span className="rounded-xl bg-maroon py-2.5 text-center text-ivory">Coming</span>
-        <span className="rounded-xl py-2.5 text-center ring-1 ring-line">Maybe</span>
-        <span className="rounded-xl py-2.5 text-center ring-1 ring-line">Can&apos;t come</span>
-      </div>
-      <p className="mt-5 text-sm text-ash">How many people?</p>
-      <p className="text-3xl font-bold">4</p>
-      <p className="mt-4 text-sm text-ash">Which ceremonies?</p>
-      <div className="mt-2 flex flex-wrap gap-2 text-sm font-medium">
-        {["Haldi", "Sangeet", "Shaadi"].map((f) => (
-          <span key={f} className="inline-flex items-center gap-1 rounded-full bg-maroon/8 px-3 py-1.5 text-maroon ring-1 ring-maroon/25">
-            <IconCheck size={14} weight="bold" />
-            {f}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ShagunMock() {
-  return (
-    <div className="mx-auto w-full max-w-sm rounded-3xl bg-white p-6 shadow-[0_30px_70px_-28px_rgba(42,11,18,0.32)]">
-      <p className="text-sm text-ash">After they RSVP, guests see</p>
-      <p className="mt-1 font-hindi text-lg font-semibold">आपका आशीर्वाद ही सबसे बड़ा तोहफ़ा है।</p>
-      <div className="mt-5 grid grid-cols-3 gap-2 text-center font-semibold tabular-nums">
-        <span className="rounded-xl py-3 ring-1 ring-line">₹101</span>
-        <span className="rounded-xl bg-maroon py-3 text-ivory">₹501</span>
-        <span className="rounded-xl py-3 ring-1 ring-line">₹1,100</span>
-      </div>
-      <span className="mt-4 flex h-12 items-center justify-center rounded-xl bg-kohl font-semibold text-white">Pay with UPI app</span>
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-ash">
-        <IconLock size={13} />
-        Only the family sees amounts
-      </p>
-    </div>
-  );
-}
-
-function RegisterMock() {
-  const rows = [
-    ["Sunita Sharma", "UPI", "₹501"],
-    ["Mausi ji, Indore", "Cash", "₹2,100"],
-    ["Verma uncle", "UPI", "₹1,100"],
-    ["Neha and Arjun", "Wishlist", "₹1,500"],
-  ];
-  return (
-    <div className="mx-auto w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-[0_30px_70px_-28px_rgba(42,11,18,0.32)]">
-      <div className="flex items-baseline justify-between px-6 pt-6 pb-4">
-        <p className="text-xl font-bold">Shagun register</p>
-        <p className="font-bold tabular-nums text-maroon">₹5,201</p>
-      </div>
-      <ul className="divide-y divide-line border-t border-line">
-        {rows.map(([n, m, a]) => (
-          <li key={n} className="flex items-center justify-between px-6 py-3">
-            <span>
-              <span className="block text-[15px] font-medium">{n}</span>
-              <span className="text-xs text-ash">{m}</span>
-            </span>
-            <span className="font-semibold tabular-nums">{a}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="bg-stone px-6 py-3 text-sm font-medium text-maroon">Download your register</p>
-    </div>
-  );
-}
-
-const FEATURES = [
-  {
-    title: "Guests reply in seconds",
-    body: "No app, no sign up. Guests open the link from WhatsApp, say who is coming and for which functions. You get a real headcount for every function, not a guess.",
-    points: ["Works on any phone, even older Android", "Hindi and English, guests switch in one tap"],
-    Mock: RsvpMock,
-  },
-  {
-    title: "Shagun, without the awkward ask",
-    body: "The gift option appears only after someone RSVPs, in gentle words. Guests can bless you without paying. When they do give, their UPI app pays your UPI ID directly.",
-    points: ["Suggested amounts end in one: ₹101, ₹501, ₹1,100", "Wishlist with gift it, chip in, or I'll bring it"],
-    Mock: ShagunMock,
-  },
-  {
-    title: "A register that remembers",
-    body: "Every UPI shagun and cash envelope in one list. Confirm what reached you, send thank-yous on WhatsApp, and keep the record for the next time you give.",
-    points: ["Cash envelopes logged in seconds at the venue", "Only you see who gave how much"],
-    Mock: RegisterMock,
-  },
-];
 
 export default function Home() {
   return (
@@ -115,100 +20,45 @@ export default function Home() {
                 One link for your invite, RSVPs and shagun.
               </h1>
               <p className="mt-4 font-hindi text-xl font-medium text-maroon sm:text-2xl">निमंत्रण, आशीर्वाद और शगुन, एक ही लिंक में।</p>
-              <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-ash lg:mx-0">
-                Share a beautiful invite on WhatsApp. Guests reply in a tap, send blessings, and give shagun straight to your UPI.
-                Every rupee lands in one register you can keep.
+              <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-ash lg:mx-0">
+                Share it on WhatsApp. Guests reply in a tap and send shagun straight to your UPI.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
                 <Link href="/login?next=/dashboard/new" className={buttonClass("primary", "px-7 text-[17px]")}>
                   Create your invite, free
                 </Link>
                 <Link href="/demo" className={buttonClass("outline", "px-7 text-[17px]")}>
-                  See what guests see
+                  See a sample
                 </Link>
               </div>
-              <p className="mt-5 text-sm text-ash">No app for guests. Shagunly never holds your money.</p>
+              <p className="mt-4 text-sm text-ash">Takes 2 minutes. No app for guests.</p>
             </div>
             <HeroPhones />
           </div>
         </section>
 
-        <section id="how" className="scroll-mt-20 border-t border-line">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:py-28">
-            <h2 className="max-w-2xl text-4xl leading-tight font-bold sm:text-5xl">From the first invite to the last thank-you.</h2>
-            <div className="mt-12">
-              <Walkthrough />
-            </div>
-          </div>
-        </section>
+        <ScrollStory />
 
-        <section id="ceremonies" className="scroll-mt-20 bg-stone py-20 lg:py-28">
+        <section id="ceremonies" className="scroll-mt-20 py-20 lg:py-28">
           <Ceremonies />
         </section>
 
-        <section>
-          <div className="mx-auto max-w-6xl space-y-24 px-5 py-20 sm:px-6 lg:space-y-32 lg:py-28">
-            {FEATURES.map(({ title, body, points, Mock }, i) => (
-              <div key={title} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-                <div className={i % 2 ? "lg:order-2" : undefined}>
-                  <h2 className="text-3xl leading-tight font-bold sm:text-4xl">{title}</h2>
-                  <p className="mt-4 max-w-md text-lg leading-relaxed text-ash">{body}</p>
-                  <ul className="mt-6 space-y-3">
-                    {points.map((p) => (
-                      <li key={p} className="flex gap-3 text-[16px]">
-                        <IconCheck size={20} weight="bold" className="mt-0.5 shrink-0 text-maroon" />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <Mock />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 sm:px-6 lg:grid-cols-2 lg:py-28">
-            <div>
-              <span className="flex size-11 items-center justify-center rounded-xl bg-maroon text-gold">
-                <IconLock size={22} weight="bold" />
-              </span>
-              <h2 className="mt-6 text-4xl leading-tight font-bold sm:text-5xl">Your money never passes through us.</h2>
-              <p className="mt-4 max-w-md text-lg leading-relaxed text-ash">
-                Guests pay with their own UPI app, straight to your UPI ID. Shagunly only keeps the record, and you confirm every
-                entry.
-              </p>
+        <section className="bg-stone">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:py-28">
+            <div className="mx-auto max-w-xl text-center">
+              <h2 className="text-4xl leading-tight font-bold sm:text-5xl">Try giving shagun.</h2>
+              <p className="mt-3 text-lg text-ash">Pick an amount and pay. Watch it land in the family&apos;s register.</p>
             </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-2xl font-bold sm:text-3xl">
-                <span>Guest&apos;s UPI app</span>
-                <IconArrowRight size={28} className="text-maroon" />
-                <span>Your bank</span>
-              </div>
-              <p className="mt-2 text-ash">GPay, PhonePe, Paytm or any UPI app, straight to your UPI ID.</p>
-              <div className="my-8 h-px bg-line" />
-              <p className="max-w-md text-[16px] leading-relaxed text-ash">
-                Shagunly sits beside the payment, never in the middle. No wallet, no payout delays, and no fees on shagun.
-              </p>
+            <div className="mt-14">
+              <TryShagun />
             </div>
           </div>
         </section>
 
-        <section id="faq" className="scroll-mt-20 border-t border-line">
+        <section id="faq" className="scroll-mt-20">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-28">
             <h2 className="text-4xl leading-tight font-bold sm:text-5xl">Questions families ask</h2>
             <Faq />
-          </div>
-        </section>
-
-        <section className="px-5 pb-20 sm:px-6 lg:pb-28">
-          <div className="mx-auto max-w-6xl rounded-[32px] bg-maroon px-6 py-16 text-center text-ivory sm:py-20">
-            <h2 className="mx-auto max-w-2xl text-4xl leading-tight font-bold sm:text-5xl">Make your family&apos;s invite in two minutes.</h2>
-            <p className="mt-4 text-lg text-ivory/70">Free for families. Hindi and English.</p>
-            <Link href="/login?next=/dashboard/new" className={buttonClass("gold", "mt-8 px-8 text-[17px]")}>
-              Create your invite
-            </Link>
           </div>
         </section>
       </main>
