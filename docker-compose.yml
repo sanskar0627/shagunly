@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: shagunly
+      POSTGRES_PASSWORD: shagunly
+      POSTGRES_DB: shagunly
+    ports:
+      - "5433:5432"
+    volumes:
+      - shagunly-db:/var/lib/postgresql/data
+volumes:
+  shagunly-db:
