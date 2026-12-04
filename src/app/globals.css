@@ -179,3 +179,30 @@ h1, h2, h3 {
   padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 1.5rem));
   scroll-padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 1.5rem));
 }
+
+@keyframes coin-fly-x {
+  0% { transform: translate(calc(-50% - 70px), -50%) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  50% { transform: translate(-50%, calc(-50% - 22px)) scale(1.1) rotate(180deg); }
+  85% { opacity: 1; }
+  100% { transform: translate(calc(-50% + 70px), -50%) scale(0.7) rotate(360deg); opacity: 0; }
+}
+@keyframes coin-fly-y {
+  0% { transform: translate(-50%, calc(-50% - 40px)) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(-50%, calc(-50% + 40px)) scale(0.7) rotate(360deg); opacity: 0; }
+}
+.coin-fly { animation: coin-fly-y 0.75s cubic-bezier(0.45, 0, 0.2, 1) both; }
+@media (min-width: 1024px) {
+  .coin-fly { animation-name: coin-fly-x; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(calc(-50% - 10px)); }
+}
+.marquee-track { animation: marquee 60s linear infinite; padding-left: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+}
