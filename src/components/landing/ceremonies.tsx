@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { cn } from "@/lib/cn";
 import { IconArrowLeft, IconArrowRight } from "@/components/icons";
 import {
   AnnaprashanScene,
@@ -24,14 +25,15 @@ const CEREMONIES = [
 
 export function Ceremonies() {
   const rail = useRef<HTMLUListElement>(null);
+  const [on, setOn] = useState<string | null>(null);
   const scroll = (dir: number) => rail.current?.scrollBy({ left: dir * 300, behavior: "smooth" });
 
   return (
     <div>
       <div className="mx-auto flex max-w-6xl items-end justify-between gap-6 px-5 sm:px-6">
         <div>
-          <h2 className="text-4xl leading-tight font-bold sm:text-5xl">Made for every family ceremony.</h2>
-          <p className="mt-3 max-w-lg text-lg text-ash">Each one has its own design, words and tone. Happy days look happy, and quiet days stay quiet.</p>
+          <h2 className="text-4xl leading-tight font-bold sm:text-5xl">Every ceremony, its own feel.</h2>
+          <p className="mt-3 text-lg text-ash">Tap a card.</p>
         </div>
         <div className="hidden shrink-0 gap-2 md:flex">
           <button
@@ -58,9 +60,18 @@ export function Ceremonies() {
       >
         {CEREMONIES.map(({ en, hi, line, Scene }) => (
           <li key={en} className="w-[240px] shrink-0 snap-start sm:w-[260px]">
-            <div className="aspect-[240/280] overflow-hidden rounded-[28px]">
+            <button
+              type="button"
+              onClick={() => setOn(on === en ? null : en)}
+              onMouseLeave={() => setOn((v) => (v === en ? null : v))}
+              aria-label={`${en}: play animation`}
+              className={cn(
+                "cer block aspect-[240/280] w-full overflow-hidden rounded-[28px] shadow-[0_1px_0_rgba(0,0,0,0.04)] transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(42,11,18,0.35)]",
+                on === en && "is-on",
+              )}
+            >
               <Scene />
-            </div>
+            </button>
             <p className="mt-4 flex items-baseline gap-2">
               <span className="text-lg font-bold">{en}</span>
               <span className="font-hindi text-ash">{hi}</span>

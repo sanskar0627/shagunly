@@ -123,35 +123,56 @@ h1, h2, h3 {
 }
 
 .scene * { transform-box: fill-box; }
-@keyframes sc-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-@keyframes sc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-@keyframes sc-trunk { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
-@keyframes sc-petal {
-  0% { transform: translate(0, -20px) rotate(0deg); opacity: 0; }
-  10% { opacity: 1; }
-  100% { transform: translate(18px, 300px) rotate(260deg); opacity: 0; }
-}
-@keyframes sc-flicker { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(0.92, 1.08); } 60% { transform: scale(1.05, 0.95); } }
-@keyframes sc-rock { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
-@keyframes sc-steam { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: 0.8; } 100% { transform: translateY(-22px); opacity: 0; } }
-@keyframes sc-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
-@keyframes sc-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.1); } }
-@keyframes sc-glow { 0%, 100% { opacity: 0.35; transform: scale(0.92); } 50% { opacity: 0.6; transform: scale(1.05); } }
+.scene { --ink: #3b1219; }
 
-.sc-sway { transform-origin: 50% 0%; animation: sc-sway 4s ease-in-out infinite; }
-.sc-bob { animation: sc-bob 3.2s ease-in-out infinite; }
-.sc-trunk { transform-origin: 20% 0%; animation: sc-trunk 3.2s ease-in-out infinite; }
-.sc-petal { animation: sc-petal 6s linear infinite; }
-.sc-flicker { transform-origin: 50% 100%; animation: sc-flicker 1.4s ease-in-out infinite; }
-.sc-rock { transform-origin: 50% 0%; animation: sc-rock 3.6s ease-in-out infinite; }
-.sc-steam { animation: sc-steam 2.8s ease-out infinite; }
-.sc-float { transform-origin: 50% 100%; animation: sc-float 4.5s ease-in-out infinite; }
-.sc-twinkle { transform-origin: center; animation: sc-twinkle 2.6s ease-in-out infinite; }
-.sc-glow { transform-origin: center; animation: sc-glow 4s ease-in-out infinite; }
+@keyframes c-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes c-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes c-trunk { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(6deg); } }
+@keyframes c-fall {
+  0% { transform: translate(0, -30px) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translate(24px, 320px) rotate(300deg); opacity: 0; }
+}
+@keyframes c-flame { 0%, 100% { transform: scale(1, 1) rotate(-2deg); } 35% { transform: scale(0.94, 1.07) rotate(2deg); } 70% { transform: scale(1.04, 0.96) rotate(-1deg); } }
+@keyframes c-rock { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes c-steam { 0% { transform: translateY(8px) scaleY(0.8); opacity: 0; } 35% { opacity: 0.9; } 100% { transform: translateY(-26px) scaleY(1.1); opacity: 0; } }
+@keyframes c-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
+@keyframes c-twinkle { 0%, 100% { opacity: 0.3; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes c-glow { 0%, 100% { opacity: 0.45; transform: scale(0.94); } 50% { opacity: 0.8; transform: scale(1.06); } }
+@keyframes c-rise { 0% { transform: translateY(0); } 100% { transform: translateY(-190px); } }
+@keyframes c-spin { to { transform: rotate(360deg); } }
+
+.c-sway { transform-origin: 50% 0%; animation: c-sway 6s ease-in-out infinite; }
+.c-breathe { animation: c-breathe 4.5s ease-in-out infinite; }
+.c-trunk { transform-origin: 10% 0%; animation: c-trunk 4.5s ease-in-out infinite; transition: rotate 0.9s var(--ease-out-soft); }
+.c-fall { animation: c-fall 7s linear infinite; }
+.c-flame { transform-origin: 50% 100%; animation: c-flame 1.6s ease-in-out infinite; }
+.c-rock { transform-origin: 50% 0%; animation: c-rock 4.8s ease-in-out infinite; }
+.c-steam { animation: c-steam 3.2s ease-out infinite; }
+.c-float { transform-origin: 50% 100%; animation: c-float 5.5s ease-in-out infinite; }
+.c-twinkle { transform-origin: center; animation: c-twinkle 3s ease-in-out infinite; }
+.c-glow { transform-origin: center; animation: c-glow 4.5s ease-in-out infinite; }
+.c-sun { transform-origin: center; animation: c-spin 40s linear infinite; }
+
+.c-moment { opacity: 0; transition: opacity 0.6s ease; }
+.cer:hover .c-moment, .cer.is-on .c-moment { opacity: 1; }
+.c-hide-on-moment { transition: opacity 0.5s ease; }
+.cer:hover .c-hide-on-moment, .cer.is-on .c-hide-on-moment { opacity: 0; }
+.cer:hover .c-trunk, .cer.is-on .c-trunk { rotate: -38deg; }
+.c-door { transform-origin: 0% 50%; transition: transform 0.9s var(--ease-out-soft); }
+.cer:hover .c-door, .cer.is-on .c-door { transform: scaleX(0.25); }
+.c-spoon { transition: transform 0.9s var(--ease-out-soft); }
+.cer:hover .c-spoon, .cer.is-on .c-spoon { transform: translate(-30px, -34px) rotate(-18deg); }
+.c-balloons { transition: transform 2.4s cubic-bezier(0.3, 0, 0.2, 1); }
+.cer:hover .c-balloons, .cer.is-on .c-balloons { transform: translateY(-36px); }
+.c-lift { transition: transform 0.9s var(--ease-out-soft); }
+.cer:hover .c-lift, .cer.is-on .c-lift { transform: translateY(-6px); }
+.cer .c-art { transition: transform 0.8s var(--ease-out-soft); }
+.cer:hover .c-art, .cer.is-on .c-art { transform: scale(1.03); }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene * { animation: none !important; }
-  .sc-petal { opacity: 0; }
+  .scene * { animation: none !important; transition: none !important; }
+  .c-fall { opacity: 0; }
 }
 
 .rail-pad {
