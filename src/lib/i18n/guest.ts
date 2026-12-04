@@ -58,6 +58,13 @@ const en = {
   invalidPhone: "Enter a valid 10 digit mobile number",
   invalidName: "Please enter your name",
   invalidAmount: "Enter an amount of at least ₹1",
+  people: "people",
+  person: "person",
+  condolenceTitle: "Share a prayer or memory",
+  condolencePlaceholder: "A memory, a prayer, or a few words for the family…",
+  condolenceThanks: "Your words have reached the family. 🙏",
+  rsvpCondolence: "Will you attend the prayer meet?",
+  shagunFor: "For",
 };
 
 export type GuestDict = typeof en;
@@ -120,6 +127,13 @@ const hi: GuestDict = {
   invalidPhone: "सही 10 अंकों का मोबाइल नंबर डालें",
   invalidName: "कृपया अपना नाम लिखें",
   invalidAmount: "कम से कम ₹1 की राशि डालें",
+  people: "लोग",
+  person: "व्यक्ति",
+  condolenceTitle: "प्रार्थना या स्मृति साझा करें",
+  condolencePlaceholder: "कोई याद, प्रार्थना या परिवार के लिए कुछ शब्द…",
+  condolenceThanks: "आपके शब्द परिवार तक पहुँच गए। 🙏",
+  rsvpCondolence: "क्या आप श्रद्धांजलि सभा में आएंगे?",
+  shagunFor: "के लिए",
 };
 
 export const GUEST_DICTS: Record<GuestLang, GuestDict> = { en, hi };
