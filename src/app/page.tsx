@@ -25,7 +25,7 @@ const CEREMONIES = [
 
 function RsvpMock() {
   return (
-    <div className="mx-auto w-full max-w-sm rounded-3xl bg-white p-6 shadow-[0_30px_60px_-30px_rgba(42,11,18,0.3)] ring-1 ring-line">
+    <div className="mx-auto w-full max-w-sm rounded-3xl bg-white p-6 shadow-[0_30px_70px_-28px_rgba(42,11,18,0.32)]">
       <p className="text-xl font-bold">Will you join us?</p>
       <div className="mt-4 grid grid-cols-3 gap-2 text-sm font-medium">
         <span className="rounded-xl bg-maroon py-2.5 text-center text-ivory">Coming</span>
@@ -49,7 +49,7 @@ function RsvpMock() {
 
 function ShagunMock() {
   return (
-    <div className="mx-auto w-full max-w-sm rounded-3xl bg-white p-6 shadow-[0_30px_60px_-30px_rgba(42,11,18,0.3)] ring-1 ring-line">
+    <div className="mx-auto w-full max-w-sm rounded-3xl bg-white p-6 shadow-[0_30px_70px_-28px_rgba(42,11,18,0.32)]">
       <p className="text-sm text-ash">After they RSVP, guests see</p>
       <p className="mt-1 font-hindi text-lg font-semibold">आपका आशीर्वाद ही सबसे बड़ा तोहफ़ा है।</p>
       <div className="mt-5 grid grid-cols-3 gap-2 text-center font-semibold tabular-nums">
@@ -74,7 +74,7 @@ function RegisterMock() {
     ["Neha and Arjun", "Wishlist", "₹1,500"],
   ];
   return (
-    <div className="mx-auto w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-[0_30px_60px_-30px_rgba(42,11,18,0.3)] ring-1 ring-line">
+    <div className="mx-auto w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-[0_30px_70px_-28px_rgba(42,11,18,0.32)]">
       <div className="flex items-baseline justify-between px-6 pt-6 pb-4">
         <p className="text-xl font-bold">Shagun register</p>
         <p className="font-bold tabular-nums text-maroon">₹5,201</p>
@@ -124,14 +124,7 @@ export default function Home() {
         <section className="overflow-hidden">
           <div className="mx-auto grid max-w-6xl items-center gap-4 px-5 pt-14 pb-6 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:pt-20 lg:pb-16">
             <div className="text-center lg:text-left">
-              <Link
-                href="/demo"
-                className="inline-flex items-center gap-2 rounded-full bg-stone px-3 py-1.5 text-sm text-kohl/80 ring-1 ring-line transition hover:ring-kohl/20"
-              >
-                See a sample wedding invite
-                <IconArrowRight size={14} />
-              </Link>
-              <h1 className="mt-6 text-[2.75rem] leading-[1.02] font-bold tracking-[-0.035em] text-kohl sm:text-6xl lg:text-[4.25rem]">
+              <h1 className="text-[2.75rem] leading-[1.02] font-bold tracking-[-0.035em] text-kohl sm:text-6xl lg:text-[4.25rem]">
                 One link for your invite, RSVPs and shagun.
               </h1>
               <p className="mt-4 font-hindi text-xl font-medium text-maroon sm:text-2xl">निमंत्रण, आशीर्वाद और शगुन, एक ही लिंक में।</p>
@@ -166,12 +159,18 @@ export default function Home() {
         <section id="how" className="scroll-mt-20">
           <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:py-28">
             <h2 className="max-w-xl text-4xl leading-tight font-bold sm:text-5xl">From invite to thank-you, in four steps.</h2>
-            <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-10">
+              <span aria-hidden className="absolute top-[15px] right-0 left-0 hidden h-px bg-line md:block" />
+              <span aria-hidden className="absolute top-2 bottom-2 left-[15px] w-px bg-line md:hidden" />
               {STEPS.map((step, i) => (
-                <li key={step.title} className="bg-white p-6">
-                  <span className="text-sm font-semibold text-maroon tabular-nums">Step {i + 1}</span>
-                  <h3 className="mt-3 text-xl font-bold">{step.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ash">{step.body}</p>
+                <li key={step.title} className="relative flex gap-5 md:block">
+                  <span className="relative z-10 flex size-[31px] shrink-0 items-center justify-center rounded-full bg-maroon text-sm font-semibold text-ivory tabular-nums ring-[6px] ring-white">
+                    {i + 1}
+                  </span>
+                  <div className="md:mt-6">
+                    <h3 className="text-xl font-bold">{step.title}</h3>
+                    <p className="mt-2 text-[16px] leading-relaxed text-ash">{step.body}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -212,20 +211,16 @@ export default function Home() {
                 entry.
               </p>
             </div>
-            <div className="rounded-3xl bg-stone p-6 ring-1 ring-line sm:p-8">
-              <div className="flex items-center gap-3">
-                <div className="flex-1 rounded-2xl bg-white p-4 ring-1 ring-line">
-                  <p className="font-bold">Guest&apos;s UPI app</p>
-                  <p className="text-sm text-ash">GPay, PhonePe, Paytm</p>
-                </div>
-                <IconArrowRight size={22} className="shrink-0 text-maroon" />
-                <div className="flex-1 rounded-2xl bg-white p-4 ring-1 ring-line">
-                  <p className="font-bold">Your bank</p>
-                  <p className="text-sm text-ash">Through your UPI ID</p>
-                </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-2xl font-bold sm:text-3xl">
+                <span>Guest&apos;s UPI app</span>
+                <IconArrowRight size={28} className="text-maroon" />
+                <span>Your bank</span>
               </div>
-              <p className="mt-4 text-[15px] leading-relaxed text-ash">
-                Shagunly sits beside the payment, never in the middle. No wallet, no payout delays, no fees on shagun.
+              <p className="mt-2 text-ash">GPay, PhonePe, Paytm or any UPI app, straight to your UPI ID.</p>
+              <div className="my-8 h-px bg-line" />
+              <p className="max-w-md text-[16px] leading-relaxed text-ash">
+                Shagunly sits beside the payment, never in the middle. No wallet, no payout delays, and no fees on shagun.
               </p>
             </div>
           </div>

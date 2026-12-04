@@ -109,3 +109,10 @@ h1, h2, h3 {
     transition-duration: 0.001ms !important;
   }
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

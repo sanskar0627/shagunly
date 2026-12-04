@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export function Phone({ children, className }: { children: ReactNode; className?: string }) {
+export function Phone({ children, className, label }: { children: ReactNode; className?: string; label: string }) {
   return (
     <div
       className={cn(
@@ -9,9 +9,17 @@ export function Phone({ children, className }: { children: ReactNode; className?
         className,
       )}
     >
-      <div className="relative h-[560px] overflow-hidden rounded-[38px] bg-paper">
-        <div className="absolute top-2.5 left-1/2 z-30 h-[22px] w-[84px] -translate-x-1/2 rounded-full bg-[#1b1416]" />
-        {children}
+      <div className="relative h-[560px] overflow-hidden rounded-[38px] bg-stone">
+        <div className="pointer-events-none absolute top-2.5 left-1/2 z-30 h-[22px] w-[84px] -translate-x-1/2 rounded-full bg-[#1b1416]" />
+        <div
+          className="no-scrollbar absolute inset-0 overflow-y-auto overscroll-contain"
+          role="region"
+          aria-label={label}
+          tabIndex={0}
+        >
+          {children}
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 bg-gradient-to-t from-stone to-transparent" />
       </div>
     </div>
   );
