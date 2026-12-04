@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Devanagari, Anek_Latin, Cormorant_Garamond, Tiro_Devanagari_Hindi } from "next/font/google";
+import { Anek_Devanagari, Cormorant_Garamond, Funnel_Display, Funnel_Sans, Tiro_Devanagari_Hindi } from "next/font/google";
 import "./globals.css";
 
-const anek = Anek_Latin({
-  variable: "--font-anek",
+const funnelSans = Funnel_Sans({
+  variable: "--font-funnel-sans",
   subsets: ["latin"],
-  axes: ["wdth"],
+});
+
+const funnelDisplay = Funnel_Display({
+  variable: "--font-funnel-display",
+  subsets: ["latin"],
 });
 
 const anekDevanagari = Anek_Devanagari({
@@ -48,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${anek.variable} ${anekDevanagari.variable} ${cormorant.variable} ${tiro.variable} h-full antialiased`}
+      className={`${funnelSans.variable} ${funnelDisplay.variable} ${anekDevanagari.variable} ${cormorant.variable} ${tiro.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
